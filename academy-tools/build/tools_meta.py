@@ -16,6 +16,7 @@ COURSES = {
     "ai-search-optimisation-agentic-seo": "AI Search Optimization & Agentic SEO",
     "ai-search-llms-entity-seo-and-knowledge-graph-strategies-for-brands": "AI Search & LLMs: Entity SEO and Knowledge Graph Strategies for Brands",
     "the-ai-powered-entity-audit": "The AI-powered Entity Audit",
+    "ai-powered-internal-linking-audit-and-automation": "AI-powered Internal Linking Audit and Automation",
 }
 
 

@@ -1,0 +1,10 @@
+batch_id,generated_at,status,source_url,target_url,anchor,priority_score,rationale,similarity,qa_flags
+lab38-2026-11-20,2026-11-20T09:00:00Z,approved,https://www.example.com/blog/orphan-pages/,https://www.example.com/blog/topic-clusters/,hub page,0.81,"Passage similarity 0.62; orphans are fixed by adding pages to their hub",0.62,
+lab38-2026-11-20,2026-11-20T09:00:00Z,approved,https://www.example.com/blog/search-intent-basics/,https://www.example.com/blog/keyword-clustering-with-embeddings/,keyword clustering,0.78,"Passage similarity 0.58; intent groups map to clusters",0.58,
+lab38-2026-11-20,2026-11-20T09:00:00Z,approved,https://www.example.com/blog/anchor-text-guide/,https://www.example.com/blog/internal-link-audit/,internal link audit,0.74,"Passage similarity 0.55; anchors are checked in the audit",0.55,
+lab38-2026-11-20,2026-11-20T09:00:00Z,approved,https://www.example.com/blog/what-are-embeddings/,https://www.example.com/blog/related-posts-at-build-time/,related posts,0.69,"Passage similarity 0.51; embeddings drive related posts",0.51,
+lab38-2026-11-20,2026-11-20T09:00:00Z,proposed,https://www.example.com/blog/k-means-for-seo/,https://www.example.com/blog/search-intent-basics/,intent,0.41,"Passage similarity 0.33",0.33,generic_anchor
+lab38-2026-11-20,2026-11-20T09:00:00Z,rejected,https://www.example.com/blog/cosine-similarity-explained/,https://www.example.com/blog/anchor-text-guide/,text,0.22,"Passage similarity 0.18",0.18,generic_anchor
+lab38-2026-11-27,2026-11-27T09:00:00Z,approved,https://www.example.com/blog/topic-clusters/,https://www.example.com/blog/site-architecture-guide/,site architecture,0.72,"Passage similarity 0.57; target page was merged",0.57,
+lab38-2026-11-27,2026-11-27T09:00:00Z,approved,https://www.example.com/blog/k-means-for-seo/,https://www.example.com/courses/clustering/,clustering course,0.66,"Passage similarity 0.49",0.49,
+lab38-2026-11-27,2026-11-27T09:00:00Z,proposed,https://www.example.com/blog/related-posts-at-build-time/,https://www.example.com/blog/cosine-similarity-explained/,cosine similarity,0.71,"Passage similarity 0.6",0.60,

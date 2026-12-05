@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Rich text internal links cheat sheet: Contentful, Sanity and Storyblok (MLforSEO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1A0B32; --ink2: #251046; --purple: #8448EF; --lav: #C5A4FE; --cream: #F6EAFE;
+    --creamdeep: #ECDDF7; --tint: #F4F0FD; --paper: #F8F5FC; --text: #2B2142; --muted: #6E6185; --yellow: #FFDE59;
+    --red: #C2410C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--text); font-size: 8.6pt; line-height: 1.42;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; display: flex; flex-direction: column; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  header { background: var(--ink); color: var(--cream); padding: 9mm 12mm 7mm; position: relative; }
+  header .eb { font-weight: 700; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--lav); }
+  header h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 19pt; line-height: 1.08; letter-spacing: -.015em; margin-top: 2.2mm; }
+  header h1 .u { color: var(--lav); }
+  header p { color: #DCCFEA; font-size: 9pt; margin-top: 2.2mm; max-width: 165mm; }
+  header p code { background: rgba(197,164,254,.16); color: var(--cream); }
+  .spark { position: absolute; width: 7mm; height: 7mm; }
+  main { padding: 5mm 12mm 0; flex: 1; display: flex; flex-direction: column; gap: 4mm; }
+  h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 12.5pt; color: var(--ink); letter-spacing: -.01em; }
+  h2 .u { color: var(--purple); }
+  .sub { color: var(--muted); font-size: 8pt; margin-top: .6mm; }
+  code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  code { overflow-wrap: anywhere; font-size: 7.4pt; background: var(--tint); padding: 0 .8mm; border-radius: 1mm; color: var(--ink2); }
+  pre { background: var(--ink); color: #E9DDF9; font-size: 6.3pt; line-height: 1.36; padding: 2.2mm 2.4mm; border-radius: 2mm; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre .k { color: var(--lav); } pre .s { color: var(--yellow); } pre .c { color: #9C8DB6; }
+  /* the three-column comparison */
+  .cols { display: grid; grid-template-columns: 22mm repeat(3, minmax(0, 1fr)); border: 1px solid #E2D6F3; border-radius: 3mm; overflow: hidden; }
+  .cols > div { padding: 2.2mm 2.6mm; border-top: 1px solid #E8DEF5; }
+  .cols > .hd { background: var(--purple); color: #fff; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 11pt; border-top: 0; }
+  .cols > .hd.corner { background: var(--ink2); }
+  .cols > .lab { background: var(--creamdeep); font-weight: 700; font-size: 7.6pt; color: var(--ink2); text-transform: uppercase; letter-spacing: .06em; }
+  .cols > .alt { background: #FBF8FE; }
+  .cols .trap { color: var(--red); font-weight: 600; }
+  .cols p + p, .cols p + pre, .cols pre + p { margin-top: 1.2mm; }
+  .note { font-size: 7.2pt; color: var(--muted); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .card { background: var(--paper); border: 1px solid #E5DAF4; border-radius: 3mm; padding: 3mm 3.2mm; }
+  .card h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: 10.5pt; color: var(--ink); margin-bottom: 1mm; }
+  .card p { font-size: 8pt; }
+  .card .pill { display: inline-block; font-size: 6.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--purple); border-radius: 999px; padding: .4mm 2mm; margin-bottom: 1.4mm; }
+  .card dl { display: grid; grid-template-columns: 15mm 1fr; gap: .6mm 1.6mm; margin-top: 1.4mm; }
+  .card dt { font-weight: 700; color: var(--ink2); font-size: 7.4pt; }
+  .card dd { font-size: 7.8pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.6pt; table-layout: fixed; }
+  th { background: var(--purple); color: #fff; text-align: left; font-weight: 600; padding: 1.6mm 2.2mm; }
+  td { padding: 1.6mm 2.2mm; vertical-align: top; border-bottom: 1px solid #EDE4F7; }
+  tr:nth-child(even) td { background: #FBF8FE; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  ol.checks { list-style: none; counter-reset: c; display: grid; gap: 1.3mm; }
+  ol.checks li { counter-increment: c; position: relative; padding-left: 7mm; font-size: 8pt; }
+  ol.checks li::before { content: counter(c); position: absolute; left: 0; top: -.2mm; width: 4.6mm; height: 4.6mm; border-radius: 50%;
+     background: var(--ink); color: var(--yellow); font-weight: 700; font-size: 7pt; display: flex; align-items: center; justify-content: center; }
+  ul.dots { list-style: none; display: grid; gap: 1.3mm; }
+  ul.dots li { position: relative; padding-left: 4mm; font-size: 8pt; }
+  ul.dots li::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--purple); }
+  .rule { background: var(--tint); border-left: 3px solid var(--purple); border-radius: 0 2mm 2mm 0; padding: 2.4mm 3mm; font-size: 8.4pt; }
+  .rule strong { color: var(--ink); }
+  footer { background: var(--ink); color: #DCCFEA; font-size: 7.2pt; padding: 3.2mm 12mm; display: flex; justify-content: space-between; align-items: center; margin-top: 4mm; }
+  footer b { color: var(--cream); font-family: "Bricolage Grotesque", sans-serif; font-size: 10pt; }
+  footer a { color: var(--lav); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <header>
+    <svg class="spark" style="right:14mm;top:8mm" viewBox="0 0 24 24"><path fill="#FFDE59" d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0z"/></svg>
+    <svg class="spark" style="right:26mm;top:21mm;width:4mm;height:4mm" viewBox="0 0 24 24"><path fill="#C5A4FE" d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0z"/></svg>
+    <div class="eb">MLforSEO cheat sheet · Internal linking on headless sites</div>
+    <h1>Rich text internal links: Contentful, <span class="u">Sanity and Storyblok</span></h1>
+    <p>In a headless CMS, a link in the body is data that points at another entry. It only becomes a link Google can follow when your front end turns it into a plain <code>&lt;a href="/path/"&gt;</code> in the HTML. Here is how each CMS stores it, how to resolve it, and where each one goes wrong by default.</p>
+  </header>
+
+  <main>
+    <div class="cols">
+      <div class="hd corner"></div><div class="hd">Contentful</div><div class="hd">Sanity</div><div class="hd">Storyblok</div>
+
+      <div class="lab">Stored as</div>
+      <div>An inline node of type <code>entry-hyperlink</code>. The anchor text lives inside the node.</div>
+      <div>An <b>annotation</b> on a text span: the span's <code>marks</code> holds a key, the block's <code>markDefs</code> holds the link. Internal links are a custom type, often <code>internalLink</code>.</div>
+      <div>A <code>link</code> mark on a text node, with <code>linktype: "story"</code>, a <code>uuid</code> and an <code>href</code>.</div>
+
+      <div class="lab alt">The JSON</div>
+      <div class="alt"><pre>{ <span class="k">"nodeType"</span>: <span class="s">"entry-hyperlink"</span>,
+  <span class="k">"data"</span>: { <span class="k">"target"</span>: {
+    <span class="k">"sys"</span>: { <span class="k">"id"</span>: <span class="s">"4kMeansTerm"</span>,
+      <span class="k">"type"</span>: <span class="s">"Link"</span>,
+      <span class="k">"linkType"</span>: <span class="s">"Entry"</span> } } },
+  <span class="k">"content"</span>: [ {
+    <span class="k">"nodeType"</span>: <span class="s">"text"</span>,
+    <span class="k">"value"</span>: <span class="s">"K-means"</span> } ] }</pre></div>
+      <div class="alt"><pre><span class="k">"markDefs"</span>: [ {
+  <span class="k">"_key"</span>: <span class="s">"m1"</span>,
+  <span class="k">"_type"</span>: <span class="s">"internalLink"</span>,
+  <span class="k">"reference"</span>: {
+    <span class="k">"_type"</span>: <span class="s">"reference"</span>,
+    <span class="k">"_ref"</span>: <span class="s">"glossary-k-means"</span> } } ],
+<span class="k">"children"</span>: [ {
+  <span class="k">"_type"</span>: <span class="s">"span"</span>,
+  <span class="k">"text"</span>: <span class="s">"K-means"</span>,
+  <span class="k">"marks"</span>: [<span class="s">"m1"</span>] }, ... ]</pre></div>
+      <div class="alt"><pre>{ <span class="k">"type"</span>: <span class="s">"text"</span>,
+  <span class="k">"text"</span>: <span class="s">"K-means"</span>,
+  <span class="k">"marks"</span>: [ { <span class="k">"type"</span>: <span class="s">"link"</span>,
+    <span class="k">"attrs"</span>: {
+     <span class="k">"linktype"</span>: <span class="s">"story"</span>,
+     <span class="k">"uuid"</span>: <span class="s">"1f0c3a52-..."</span>,
+     <span class="k">"href"</span>:
+  <span class="s">"glossary-term/k-means-clustering"</span>,
+     <span class="k">"anchor"</span>: null } } ] }</pre></div>
+
+      <div class="lab">Points at</div>
+      <div>An entry id. Survives a slug change.</div>
+      <div>A document id. Survives a slug change.</div>
+      <div><code>uuid</code> survives a move. <code>href</code> is the slug saved with the link, with no leading slash.</div>
+
+      <div class="lab alt">Get the target</div>
+      <div class="alt"><p><b>REST:</b> request with <code>include=1</code> (or more) and read <code>includes.Entry</code>.</p><p><b>GraphQL:</b> ask for <code>links { entries { hyperlink { sys { id } ... } } }</code>. References inside the JSON are never resolved for you.</p></div>
+      <div class="alt"><p>Dereference in GROQ:</p><pre>markDefs[]{ ...,
+  _type == <span class="s">"internalLink"</span> =&gt; {
+    <span class="s">"target"</span>: reference-&gt;{
+      _type, <span class="s">"slug"</span>: slug.current } } }</pre></div>
+      <div class="alt"><p>Build a uuid → path map from the Links API: <code>GET /v2/cdn/links</code> (each link has <code>uuid</code>, <code>slug</code>, <code>real_path</code>, <code>published</code>).</p><p>Link fields: <code>resolve_links=url</code> on the story request.</p></div>
+
+      <div class="lab">Render it</div>
+      <div><code>documentToHtmlString(doc, { renderNode: { [INLINES.ENTRY_HYPERLINK]: (node, next) =&gt; ... } })</code>. Same option in the React renderer.</div>
+      <div><code>toHTML(blocks, { components: { marks: { internalLink: ({children, value}) =&gt; ... } } })</code>. Same in <code>@portabletext/react</code>.</div>
+      <div><code>renderRichText(doc, { renderers: { link: ({attrs, children}) =&gt; ... } })</code> in <code>@storyblok/richtext</code> v5. Look up <code>attrs.uuid</code> in your map.</div>
+
+      <div class="lab alt">Default trap</div>
+      <div class="alt"><span class="trap">No link and no anchor text.</span> Without the override the HTML renderer prints <code>&lt;span&gt;type: entry-hyperlink id: 4kMeansTerm&lt;/span&gt;</code>.</div>
+      <div class="alt"><span class="trap">No link.</span> An annotation with no component renders as <code>&lt;span class="unknown__pt__mark__internalLink"&gt;</code>, with a console warning.</div>
+      <div class="alt"><span class="trap">Relative, possibly stale link.</span> The default uses <code>href</code> as saved: <code>href="glossary-term/k-means-clustering"</code>, which resolves against the current folder.</div>
+
+      <div class="lab">Target not published</div>
+      <div>Missing from <code>includes</code> and <code>links</code>. Render the words as plain text and log it.</div>
+      <div><code>target</code> comes back <code>null</code> with the <code>published</code> perspective. Plain text, and log it.</div>
+      <div>Flagged <code>published: false</code> (draft links) or absent from the map. Don't fall back blindly to <code>href</code>.</div>
+    </div>
+
+    <div class="rule"><strong>The rule for all three:</strong> resolve by id, never by a slug typed into the content; build the path from one route map per content type; and when a target can't be resolved, keep the words and report the link instead of printing a broken or empty one.</div>
+    <p class="note">Default behaviour checked on 5 December 2026 with @contentful/rich-text-html-renderer 17.2.3, @portabletext/to-html 6.0.0 and @storyblok/richtext 5.5.2, on the sample data in the repository folder below. Each CMS lets you rename fields and annotations: check the names in your own schema.</p>
+  </main>
+  <footer><b>MLforSEO</b><span>Free code and tests: <a href="https://github.com/lazarinastoy/mlforseo-code/tree/main/rich-text-internal-links">github.com/lazarinastoy/mlforseo-code → rich-text-internal-links</a></span><span>1 / 2</span></footer>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <header style="padding:7mm 12mm 6mm">
+    <div class="eb">Beyond the body text</div>
+    <h1 style="font-size:17pt">Where links live, how to write them back, <span class="u">how to check them</span></h1>
+  </header>
+  <main>
+    <div>
+      <h2>Three places an internal link lives <span class="u">in a headless stack</span></h2>
+      <p class="sub">Most headless sites use all three. Each needs its own check and its own undo.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="pill">Reference fields</span><h3>"Related articles", "Author", "Category"</h3>
+        <p>Holds ids of other entries. Editors pick them; a component renders the links.</p>
+        <dl><dt>Contentful</dt><dd>Reference field (many)</dd><dt>Sanity</dt><dd><code>array</code> of <code>reference</code></dd><dt>Storyblok</dt><dd>References field, or a Link field</dd><dt>Undo</dt><dd>Edit the field, or revert the component and rebuild</dd></dl></div>
+      <div class="card"><span class="pill">Rich-text links</span><h3>The link inside a sentence</h3>
+        <p>Data in the body (page 1). High value, and easy to break silently in the renderer.</p>
+        <dl><dt>Who adds</dt><dd>Editors, or a script through the management API</dd><dt>Check</dt><dd>Audit the JSON, then the built HTML</dd><dt>Undo</dt><dd>Restore the entry from your backup or the CMS's version history</dd></dl></div>
+      <div class="card"><span class="pill">Build-time blocks</span><h3>Related posts, siblings, "where this term shows up"</h3>
+        <p>Generated at build time from tags, references or embeddings. Nothing stored in the CMS.</p>
+        <dl><dt>Next.js</dt><dd>Server components + <code>next/link</code></dd><dt>Astro</dt><dd><code>getCollection</code>, <code>reference()</code></dd><dt>Hugo</dt><dd><code>site.RegularPages.Related</code></dd><dt>Undo</dt><dd>Revert the component, rebuild</dd></dl></div>
+    </div>
+
+    <div>
+      <h2>Writing an approved link back <span class="u">through the management API</span></h2>
+      <p class="sub">Walk the document and add a link node or mark. Never find-and-replace on the serialised JSON: it can land inside a heading, another link or an attribute, and the editor may refuse to open the field. <code>write-back/dry-run.ts</code> in the repository folder does the walk and the dry run, and keeps a backup and an undo log.</p>
+    </div>
+    <table>
+      <colgroup><col style="width:16%"><col style="width:34%"><col style="width:26%"><col style="width:24%"></colgroup>
+      <tr><th>CMS</th><th>Write call</th><th>Safety built in</th><th>Keep it unpublished</th></tr>
+      <tr><td><b>Contentful</b><br>Management API</td><td><code>PUT /spaces/{space}/environments/{env}/entries/{id}</code> with the whole entry body (fields are per locale)</td><td><code>X-Contentful-Version</code> header: the write fails if someone saved since you read. Default limit 7 requests per second.</td><td>An update changes the draft; the live version stays until a separate publish call.</td></tr>
+      <tr><td><b>Sanity</b><br>Mutations API</td><td><code>POST /{apiVersion}/data/mutate/{dataset}</code> with a <code>patch</code> that sets the block</td><td><code>ifRevisionID</code> for optimistic locking; <code>dryRun=true</code> validates without writing.</td><td>Patch a draft copy (<code>drafts.</code> id) and publish in Studio.</td></tr>
+      <tr><td><b>Storyblok</b><br>Management API</td><td><code>PUT https://mapi.storyblok.com/v1/spaces/{space}/stories/{id}</code> with the <code>story</code> object</td><td>Read the story fresh before each write; keep the JSON you read as the backup.</td><td><code>"publish": false</code> saves without publishing; it doesn't unpublish a live story.</td></tr>
+    </table>
+
+    <div class="two">
+      <div>
+        <h2>Six checks <span class="u">before any write-back</span></h2>
+        <ol class="checks" style="margin-top:2mm">
+          <li><b>Back up every entry</b> you will touch: the whole field, with its version or revision.</li>
+          <li><b>Dry run and read the diff</b> for every row: right words, right target, still reads well.</li>
+          <li><b>Validate the new JSON</b>: the editor must still open the entry.</li>
+          <li><b>Write to draft</b>, and publish as a separate, reviewed step.</li>
+          <li><b>Respect the rate limit</b>: batch, and back off when the API says so.</li>
+          <li><b>Check the built page</b>: the link has to be in the HTML, or it doesn't count.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Check the <span class="u">built HTML</span></h2>
+        <ul class="dots" style="margin-top:2mm">
+          <li><b>Spot check:</b> <code>curl -s https://your-site/page/ | grep -o 'href="/glossary[^"]*"'</code>. If the link isn't in the server HTML, crawlers that don't run JavaScript won't see it.</li>
+          <li><b>Audit the JSON:</b> <code>node audit.ts</code> in this folder lists every rich-text link with its href and status: ok, unresolved, no route, fallback.</li>
+          <li><b>Validate in CI:</b> run a link checker such as lychee, linkinator or html-proofer on the build output, so a broken internal link fails the build.</li>
+          <li><b>Crawl after deploy:</b> crawl the live site with JavaScript rendering on and off and compare inlinks for the pages you changed.</li>
+          <li><b>Google's rule:</b> a crawlable link is an <code>&lt;a&gt;</code> with an <code>href</code> (Search Central, "Make your links crawlable").</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer><b>MLforSEO</b><span>By Lazarina Stoy · <a href="https://www.mlforseo.com/">mlforseo.com</a> · MIT licence · checked 5 December 2026</span><span>2 / 2</span></footer>
+</section>
+</body>
+</html>

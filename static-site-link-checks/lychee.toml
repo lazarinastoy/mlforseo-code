@@ -1,0 +1,28 @@
+# lychee config for checking a BUILT site's internal links (https://github.com/lycheeverse/lychee).
+# Run it on your build output, for example:
+#   lychee --config lychee.toml --root-dir "$PWD/dist" 'dist/**/*.html'
+# --root-dir must be an absolute path, so it goes on the command line, not in this file.
+
+# Internal links only: no network requests, so it's fast, free and never flaky.
+offline = true
+
+# Also check #fragments: a link to /guide/#missing-heading fails when no element has that id.
+# ("full" also checks text fragments such as #:~:text=...; "none" switches fragment checks off.)
+include_fragments = "anchor-only"
+
+# A link to a folder (/blog/post/) must have an index.html in it. Without this line lychee
+# accepts any existing folder, and it can't find #fragments inside folder links.
+index_files = ["index.html"]
+
+# Clean URLs without a trailing slash (/blog/post served from blog/post.html), which is what a
+# Next.js static export writes with trailingSlash: false: uncomment this line.
+# fallback_extensions = ["html"]
+
+# Quiet output that suits CI logs.
+no_progress = true
+
+# Paths to leave out, as regular expressions. Generated files you don't control are typical:
+# exclude_path = ["dist/_astro", "out/_next"]
+
+# Links to leave out, as regular expressions, e.g. a page that only exists after deploy:
+# exclude = ["^/preview/"]

@@ -1,0 +1,472 @@
+{
+  "sys": {
+    "type": "Array"
+  },
+  "total": 1,
+  "skip": 0,
+  "limit": 100,
+  "items": [
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "exampleSpace"
+          }
+        },
+        "id": "1mlClusteringPost",
+        "type": "Entry",
+        "createdAt": "2026-11-20T09:00:00.000Z",
+        "updatedAt": "2026-11-27T10:15:00.000Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 8,
+        "revision": 3,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "blogPost"
+          }
+        },
+        "locale": "en-US"
+      },
+      "fields": {
+        "title": "What machine learning clustering is, and where it fits in SEO",
+        "slug": "what-ml-clustering-is-and-where-it-fits-in-seo",
+        "body": {
+          "nodeType": "document",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "heading-2",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "Where clustering fits",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "paragraph",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "entry-hyperlink",
+                  "data": {
+                    "target": {
+                      "sys": {
+                        "id": "4kMeansTerm",
+                        "type": "Link",
+                        "linkType": "Entry"
+                      }
+                    }
+                  },
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "K-means",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "text",
+                  "value": " is the flagship.",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "paragraph",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "It measures that similarity with metrics like Euclidean distance, ",
+                  "marks": [],
+                  "data": {}
+                },
+                {
+                  "nodeType": "entry-hyperlink",
+                  "data": {
+                    "target": {
+                      "sys": {
+                        "id": "2cosineTerm",
+                        "type": "Link",
+                        "linkType": "Entry"
+                      }
+                    }
+                  },
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "cosine similarity",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "text",
+                  "value": " or Manhattan distance for numeric data, then groups the most similar points together.",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "paragraph",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "This is why the algorithms you reach for on text, spectral clustering, ",
+                  "marks": [],
+                  "data": {}
+                },
+                {
+                  "nodeType": "entry-hyperlink",
+                  "data": {
+                    "target": {
+                      "sys": {
+                        "id": "7hierarchicalDraft",
+                        "type": "Link",
+                        "linkType": "Entry"
+                      }
+                    }
+                  },
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "hierarchical clustering",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "text",
+                  "value": ", LDA, and neural or transformer-based approaches, differ from the K-means and DBSCAN you would use on numbers.",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "paragraph",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "For the maths behind each algorithm, the ",
+                  "marks": [],
+                  "data": {}
+                },
+                {
+                  "nodeType": "hyperlink",
+                  "data": {
+                    "uri": "https://scikit-learn.org/stable/modules/clustering.html"
+                  },
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "scikit-learn clustering guide",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "text",
+                  "value": " is still the best free reference.",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "unordered-list",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "list-item",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "paragraph",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "Next: ",
+                          "marks": [],
+                          "data": {}
+                        },
+                        {
+                          "nodeType": "entry-hyperlink",
+                          "data": {
+                            "target": {
+                              "sys": {
+                                "id": "9serpVsSemantic",
+                                "type": "Link",
+                                "linkType": "Entry"
+                              }
+                            }
+                          },
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "SERP vs semantic keyword clustering",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        },
+                        {
+                          "nodeType": "text",
+                          "value": ", compared on the same keyword set.",
+                          "marks": [],
+                          "data": {}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "list-item",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "paragraph",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "Older notes: ",
+                          "marks": [],
+                          "data": {}
+                        },
+                        {
+                          "nodeType": "hyperlink",
+                          "data": {
+                            "uri": "/blog/clustering-basics"
+                          },
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "clustering basics",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        },
+                        {
+                          "nodeType": "text",
+                          "value": " (a hand-typed URL).",
+                          "marks": [],
+                          "data": {}
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": "embedded-entry-block",
+              "data": {
+                "target": {
+                  "sys": {
+                    "id": "5courseCard",
+                    "type": "Link",
+                    "linkType": "Entry"
+                  }
+                }
+              },
+              "content": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "includes": {
+    "Entry": [
+      {
+        "metadata": {
+          "tags": [],
+          "concepts": []
+        },
+        "sys": {
+          "space": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Space",
+              "id": "exampleSpace"
+            }
+          },
+          "id": "4kMeansTerm",
+          "type": "Entry",
+          "createdAt": "2026-11-20T09:00:00.000Z",
+          "updatedAt": "2026-11-27T10:15:00.000Z",
+          "environment": {
+            "sys": {
+              "id": "master",
+              "type": "Link",
+              "linkType": "Environment"
+            }
+          },
+          "publishedVersion": 8,
+          "revision": 3,
+          "contentType": {
+            "sys": {
+              "type": "Link",
+              "linkType": "ContentType",
+              "id": "glossaryTerm"
+            }
+          },
+          "locale": "en-US"
+        },
+        "fields": {
+          "title": "K-Means Clustering",
+          "slug": "k-means-clustering"
+        }
+      },
+      {
+        "metadata": {
+          "tags": [],
+          "concepts": []
+        },
+        "sys": {
+          "space": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Space",
+              "id": "exampleSpace"
+            }
+          },
+          "id": "2cosineTerm",
+          "type": "Entry",
+          "createdAt": "2026-11-20T09:00:00.000Z",
+          "updatedAt": "2026-11-27T10:15:00.000Z",
+          "environment": {
+            "sys": {
+              "id": "master",
+              "type": "Link",
+              "linkType": "Environment"
+            }
+          },
+          "publishedVersion": 8,
+          "revision": 3,
+          "contentType": {
+            "sys": {
+              "type": "Link",
+              "linkType": "ContentType",
+              "id": "glossaryTerm"
+            }
+          },
+          "locale": "en-US"
+        },
+        "fields": {
+          "title": "Cosine Similarity",
+          "slug": "cosine-similarity"
+        }
+      },
+      {
+        "metadata": {
+          "tags": [],
+          "concepts": []
+        },
+        "sys": {
+          "space": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Space",
+              "id": "exampleSpace"
+            }
+          },
+          "id": "9serpVsSemantic",
+          "type": "Entry",
+          "createdAt": "2026-11-20T09:00:00.000Z",
+          "updatedAt": "2026-11-27T10:15:00.000Z",
+          "environment": {
+            "sys": {
+              "id": "master",
+              "type": "Link",
+              "linkType": "Environment"
+            }
+          },
+          "publishedVersion": 8,
+          "revision": 3,
+          "contentType": {
+            "sys": {
+              "type": "Link",
+              "linkType": "ContentType",
+              "id": "blogPost"
+            }
+          },
+          "locale": "en-US"
+        },
+        "fields": {
+          "title": "Keyword clustering: SERP vs semantic",
+          "slug": "keyword-clustering-serp-vs-semantic"
+        }
+      },
+      {
+        "metadata": {
+          "tags": [],
+          "concepts": []
+        },
+        "sys": {
+          "space": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Space",
+              "id": "exampleSpace"
+            }
+          },
+          "id": "5courseCard",
+          "type": "Entry",
+          "createdAt": "2026-11-20T09:00:00.000Z",
+          "updatedAt": "2026-11-27T10:15:00.000Z",
+          "environment": {
+            "sys": {
+              "id": "master",
+              "type": "Link",
+              "linkType": "Environment"
+            }
+          },
+          "publishedVersion": 8,
+          "revision": 3,
+          "contentType": {
+            "sys": {
+              "type": "Link",
+              "linkType": "ContentType",
+              "id": "courseCard"
+            }
+          },
+          "locale": "en-US"
+        },
+        "fields": {
+          "title": "Course card"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{{- /*
+  Fail the Hugo build when a Markdown link points at a page or file that doesn't exist.
+
+  Hugo checks links written with the ref/relref shortcodes (refLinksErrorLevel), but its built-in
+  link render hook passes unresolved Markdown links through silently. This hook resolves every
+  internal destination the same way (page, then page resource, then global resource) and calls
+  errorf when nothing matches, which stops the build. Change errorf to warnf if you'd rather
+  see warnings first; then `hugo build --panicOnWarning` fails on the first one.
+
+  External links (https:, mailto:, tel:) and fragment-only links (#section) are left alone.
+  Copy this file to layouts/_markup/render-link.html in your project.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) (not (hasPrefix .Destination "//")) $u.Path -}}
+  {{- $path := strings.TrimSuffix "/" $u.Path -}}
+  {{- $target := or (.PageInner.GetPage $path) (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) -}}
+  {{- if and (not $target) (not (hasPrefix $u.Path "/")) -}}
+    {{- /* a URL-style relative link such as ../other-post/: resolve it against this page's URL */ -}}
+    {{- $target = site.GetPage (path.Join .PageInner.RelPermalink $path) -}}
+  {{- end -}}
+  {{- with $target -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- $where := "" -}}
+    {{- with $.PageInner.File }}{{ $where = .Path }}{{ end -}}
+    {{- errorf "Broken internal link %q in %s (no page or file matches it)" $.Destination $where -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /* chomp trailing newline */ -}}

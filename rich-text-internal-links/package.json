@@ -1,0 +1,20 @@
+{
+  "name": "rich-text-internal-links",
+  "version": "1.0.0",
+  "description": "Resolve rich-text internal links from Contentful, Sanity and Storyblok into real <a href> links, and audit them. MLforSEO.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Lazarina Stoy, MLforSEO",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "demo": "node audit.ts --cms all --out out"
+  },
+  "dependencies": {
+    "@contentful/rich-text-html-renderer": "^17.2.3",
+    "@contentful/rich-text-types": "^17.2.7",
+    "@portabletext/to-html": "^6.0.0",
+    "@storyblok/richtext": "^5.5.2"
+  }
+}

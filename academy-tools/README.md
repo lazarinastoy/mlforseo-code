@@ -18,6 +18,7 @@ the API provider the tool names (Google Cloud, OpenAI, Anthropic). Several need 
 | [Synthetic vs User-generated Queries Classifier](tools/synthetic-vs-user-generated-queries-classifier.html) | Semantic AI-powered SEO Keyword Research | Nothing |
 | [AI Blog-to-Social Post Transformer](tools/ai-blog-to-social-post-transformer.html) | Introduction to Machine Learning for SEO | OpenAI API key |
 | [AI Meta Data Creator](tools/ai-meta-data-creator.html) | Introduction to Machine Learning for SEO | OpenAI API key |
+| [Internal Link Checker: Raw HTML vs Rendered Page](tools/internal-link-checker.html) | AI-powered Internal Linking Audit and Automation | Nothing |
 
 ## Run a tool locally
 

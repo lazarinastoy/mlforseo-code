@@ -1,0 +1,803 @@
+<meta charset="utf-8">
+<title>Internal Link Checker: Raw HTML vs Rendered Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root{
+  --ground:#FAF8FD; --panel:#FFFFFF; --sunk:#F3EFFA;
+  --ink:#1A0B32; --body:#3A2E4D; --muted:#6B5F80;
+  --line:#E4DDF0; --line-strong:#CFC3E4;
+  --accent:#8448ef; --accent-ink:#FFFFFF; --signal:#ffde59;
+  --good:#2E8B6F; --warn:#D98324; --crit:#C4384F;
+  --shadow:0 1px 2px rgba(26,11,50,.06), 0 8px 24px -12px rgba(26,11,50,.18);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#140823; --panel:#1E1033; --sunk:#170C29;
+    --ink:#F6F2FE; --body:#CDC1E2; --muted:#9587B0;
+    --line:#33224F; --line-strong:#462F6B;
+    --accent:#A277F5; --accent-ink:#15071F;
+    --good:#4FB894; --warn:#E9A24A; --crit:#E86A80;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#140823; --panel:#1E1033; --sunk:#170C29;
+  --ink:#F6F2FE; --body:#CDC1E2; --muted:#9587B0;
+  --line:#33224F; --line-strong:#462F6B;
+  --accent:#A277F5; --accent-ink:#15071F;
+  --good:#4FB894; --warn:#E9A24A; --crit:#E86A80;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--body);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif; color:var(--ink);
+  text-wrap:balance; margin:0}
+a{color:var(--accent)}
+code{font-family:var(--mono); font-size:.9em; background:var(--sunk); border:1px solid var(--line);
+  border-radius:2px; padding:0 4px; color:var(--ink)}
+.wrap{max-width:1180px; margin:0 auto; padding:32px 24px 96px}
+.eyebrow{font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.masthead{padding-bottom:18px; border-bottom:2px solid var(--ink); margin-bottom:24px}
+.masthead h1{font-size:clamp(25px,3.6vw,35px); font-weight:800; letter-spacing:-.02em; margin-top:4px}
+.masthead p{margin:8px 0 0; color:var(--muted); max-width:64ch; font-size:14px}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:5px; padding:20px;
+  box-shadow:var(--shadow); margin-bottom:14px}
+.panel h2{font-size:16px; font-weight:600; margin-bottom:4px}
+.panel h3{font-size:14px; font-weight:600; margin:16px 0 4px}
+.panel .sub{font-size:13px; color:var(--muted); margin-bottom:14px}
+.panel p{margin:0 0 10px; font-size:13.5px}
+.field{display:flex; flex-direction:column; gap:5px; margin-bottom:13px; min-width:0}
+.field label{font-size:12px; font-weight:600; color:var(--ink)}
+.field .note{font-size:12px; color:var(--muted); font-weight:400}
+input[type=text],input[type=url],textarea,select{font:inherit; font-size:14px; color:var(--ink);
+  background:var(--sunk); border:1px solid var(--line-strong); border-radius:3px; padding:9px 11px; width:100%}
+textarea{min-height:190px; resize:vertical; font-family:var(--mono); font-size:12px; line-height:1.5}
+textarea.json{min-height:110px}
+select{width:auto; padding:6px 10px; font-size:12.5px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:14px}
+button{font:inherit; font-weight:600; font-size:13.5px; cursor:pointer; border:1px solid var(--ink);
+  background:var(--ink); color:var(--ground); padding:9px 15px; border-radius:3px; transition:opacity .15s}
+button.accent{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+button.ghost{background:transparent; color:var(--ink)}
+button:disabled{opacity:.45; cursor:not-allowed}
+button:hover:not(:disabled){opacity:.88}
+button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.hint{color:var(--muted); font-size:12.5px}
+.hint strong{color:var(--ink)}
+.check{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer}
+.check input{accent-color:var(--accent); width:15px; height:15px; margin:0}
+.tabs{display:flex; gap:4px; margin-bottom:14px; flex-wrap:wrap}
+.tabs button{background:transparent; border:1px solid var(--line-strong); color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--ink); border-color:var(--ink); color:var(--ground)}
+.steps{margin:0 0 4px; padding-left:20px; font-size:13.5px}
+.steps li{margin-bottom:5px}
+.bm{display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:13.5px; text-decoration:none;
+  color:var(--accent-ink); background:var(--accent); border:1px solid var(--accent); border-radius:3px;
+  padding:9px 15px; cursor:grab}
+.bm::before{content:"\2194"; font-weight:400}
+details{margin-top:12px}
+summary{cursor:pointer; font-size:13px; font-weight:600; color:var(--ink)}
+details textarea{margin-top:8px; min-height:140px}
+.keynote{background:var(--sunk); border-left:3px solid var(--accent); padding:11px 14px;
+  border-radius:0 3px 3px 0; font-size:12.5px; margin-top:12px}
+.keynote.warn{border-left-color:var(--warn)}
+.keynote p{margin:0}
+.keynote p + p{margin-top:6px}
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:14px}
+.tile{background:var(--panel); border:1px solid var(--line); border-radius:5px; padding:16px;
+  box-shadow:var(--shadow); border-top:3px solid var(--lvl,var(--accent))}
+.tile .k{font-size:11.5px; color:var(--muted); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.tile .v{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:29px; color:var(--ink);
+  line-height:1.1; margin-top:6px; font-variant-numeric:tabular-nums}
+.tile .d{font-size:12px; color:var(--muted); margin-top:3px}
+.verdict{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--lvl,var(--accent));
+  border-radius:0 5px 5px 0; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:14px}
+.verdict h2{font-size:18px; font-weight:600; margin-bottom:6px}
+.verdict p{margin:0 0 6px; font-size:14px}
+.verdict .meta{font-size:12px; color:var(--muted); margin:8px 0 0}
+.filters{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:12px}
+.filters button{background:transparent; border:1px solid var(--line-strong); color:var(--muted);
+  font-size:12.5px; padding:6px 12px}
+.filters button[aria-pressed=true]{background:var(--ink); border-color:var(--ink); color:var(--ground)}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:5px; background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:13px; min-width:860px}
+th{text-align:left; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+  font-weight:700; padding:11px 12px; border-bottom:1px solid var(--line-strong); background:var(--sunk); white-space:nowrap}
+td{padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.url{font-family:var(--mono); font-size:12px; color:var(--ink); overflow-wrap:anywhere; min-width:170px; max-width:300px}
+td.anchor{font-weight:600; color:var(--ink); max-width:220px}
+td.notes{color:var(--muted); font-size:12.5px; max-width:300px}
+.pill{font-size:10.5px; font-weight:700; letter-spacing:.05em; padding:2px 7px; border-radius:2px;
+  text-transform:uppercase; white-space:nowrap; display:inline-block}
+.pill.yes{background:var(--good); color:#fff}
+.pill.no{background:var(--crit); color:#fff}
+.pill.warn{background:var(--warn); color:#fff}
+.pill.off{background:transparent; color:var(--muted); border:1px solid var(--line-strong)}
+.kind{font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--muted);
+  border:1px solid var(--line-strong); padding:2px 6px; border-radius:2px; white-space:nowrap}
+.empty{padding:18px; color:var(--muted); font-size:13px}
+.section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  margin:34px 0 13px; flex-wrap:wrap}
+.section-head h2{font-size:21px; font-weight:600}
+.section-head .actions{margin:0}
+.google ul{margin:0 0 10px; padding-left:20px; font-size:13.5px}
+.google li{margin-bottom:6px}
+footer{margin-top:52px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted);
+  font-size:12.5px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+
+<div class="mlfs-tool">
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">MLforSEO &middot; AI-powered Internal Linking Audit and Automation</div>
+    <h1>Internal Link Checker: Raw HTML vs Rendered Page</h1>
+    <p>See which internal links are in the HTML your server sends, which only appear after JavaScript runs, and which Google can&rsquo;t follow at all. Runs in your browser, with no API key.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Check a page</h2>
+    <div class="sub">A web page can&rsquo;t download another site&rsquo;s HTML from your browser (browsers block it, a rule called CORS), so there&rsquo;s no URL box here. Use the snippet on a page you can open, or paste the two versions of any page.</div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="pane-snippet" id="tab-snippet" data-mode="snippet">On your own page: snippet</button>
+      <button role="tab" aria-selected="false" aria-controls="pane-paste" id="tab-paste" data-mode="paste">Any page: paste the HTML</button>
+    </div>
+
+    <div id="pane-snippet" role="tabpanel" aria-labelledby="tab-snippet">
+      <ol class="steps">
+        <li>Drag the purple button to your bookmarks bar. Or copy the console snippet instead.</li>
+        <li>Open the page you want to check, ideally logged out or in a private window, and scroll to the bottom so lazy-loaded blocks appear.</li>
+        <li>Click the bookmark (or paste the snippet into the browser console and press Enter). It downloads the page&rsquo;s own HTML again, compares it with what you see, and shows a summary on the page.</li>
+        <li>Press <strong>Copy JSON for the tool</strong> in that summary and paste it below for the full table, filters and CSV.</li>
+      </ol>
+      <div class="actions">
+        <a class="bm" id="bm" href="#" title="Drag me to your bookmarks bar">Check internal links</a>
+        <button class="ghost" id="copySnippet">Copy console snippet</button>
+        <span class="hint" id="snipStatus" aria-live="polite">Drag the button to your bookmarks bar; clicking it here does nothing.</span>
+      </div>
+      <details>
+        <summary>See the snippet code</summary>
+        <textarea id="snippetCode" readonly spellcheck="false" aria-label="Console snippet code"></textarea>
+        <div class="hint">The same code as the bookmark. It reads the page you&rsquo;re on and its own HTML, and sends nothing anywhere. In Chrome you may need to type <code>allow pasting</code> in the console the first time.</div>
+      </details>
+      <div class="field" style="margin-top:16px">
+        <label for="jsonIn">Paste the JSON the snippet copied</label>
+        <textarea id="jsonIn" class="json" spellcheck="false" placeholder='{"source":"mlforseo-internal-link-checker", ...}'></textarea>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="accent" id="showJson">Show the results</button>
+        <button class="ghost" id="sampleA">Try the sample page</button>
+        <span class="hint" id="jsonStatus" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="pane-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+      <div class="field">
+        <label for="pageUrl">Page URL <span class="note">so links to your own domain count as internal; left empty, the canonical tag is used</span></label>
+        <input type="url" id="pageUrl" placeholder="https://www.example.com/blog/post/" spellcheck="false">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="rawIn">1. Raw HTML <span class="note">View Source (Ctrl+U, or Cmd+Option+U on a Mac), select all, copy</span></label>
+          <textarea id="rawIn" spellcheck="false" placeholder="The HTML your server sends, before any JavaScript runs"></textarea>
+        </div>
+        <div class="field">
+          <label for="renIn">2. Rendered HTML <span class="note">DevTools &rarr; Elements, right-click &lt;html&gt;, Copy &rarr; Copy outerHTML</span></label>
+          <textarea id="renIn" spellcheck="false" placeholder="The page after JavaScript has run"></textarea>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="accent" id="compare">Compare links</button>
+        <button class="ghost" id="sampleB">Load the sample page</button>
+        <button class="ghost" id="clear">Clear</button>
+        <span class="hint" id="pasteStatus" aria-live="polite">Nothing is uploaded: both boxes are read in this tab.</span>
+      </div>
+      <div class="keynote">
+        <p>The rendered box also takes the rendered HTML from a crawler that runs JavaScript, or the HTML from Search Console&rsquo;s URL Inspection (View crawled page), which is what Google itself rendered.</p>
+      </div>
+    </div>
+
+    <div class="actions" style="border-top:1px solid var(--line); padding-top:12px; margin-top:16px">
+      <label class="check"><input type="checkbox" id="optExternal"> Show external links too</label>
+      <label class="check"><input type="checkbox" id="optSub"> Count subdomains as internal</label>
+    </div>
+  </div>
+
+  <div id="results" hidden>
+    <div class="verdict" id="verdict"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="section-head">
+      <h2>Every link on the page</h2>
+      <div class="actions">
+        <button class="ghost" id="exportCsv">Export CSV</button>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="filters">
+      <label class="hint" for="whereSel">Where on the page</label>
+      <select id="whereSel"></select>
+    </div>
+    <div class="tablewrap"><table id="table"></table></div>
+  </div>
+
+  <div class="panel google" style="margin-top:34px">
+    <h2>What this means for Google</h2>
+    <ul>
+      <li>Google can generally only follow a link that is an <code>&lt;a&gt;</code> element with an <code>href</code>. A <code>&lt;span onclick&gt;</code>, an <code>&lt;a&gt;</code> with no <code>href</code>, <code>href="javascript:..."</code> or <code>href="#"</code> won&rsquo;t reliably be followed (<a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener">Google: make your links crawlable</a>).</li>
+      <li>Links that JavaScript adds are fine for Google if they&rsquo;re real <code>&lt;a href&gt;</code> links. Google finds them when it renders the page, which can happen seconds or longer after the crawl, and Google itself notes that not all bots can run JavaScript (<a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" target="_blank" rel="noopener">Google: JavaScript SEO basics</a>).</li>
+      <li>So the links you rely on, navigation, breadcrumbs, related content and links in the body copy, are safest in the server HTML. Treat &ldquo;Only after JavaScript&rdquo; as a risk to review, and &ldquo;Not crawlable&rdquo; as something to fix.</li>
+      <li>Links that are in the raw HTML but gone after JavaScript can still be discovered from the first fetch, but Google indexes the rendered page, so check the removal is intended.</li>
+      <li>Same-page jumps (<code>#sizing</code>) are fine. They aren&rsquo;t separate pages, so they&rsquo;re listed but not counted as problems.</li>
+    </ul>
+    <div class="hint">To see the HTML Google rendered for one URL, use URL Inspection in Search Console and paste its HTML into the rendered box.</div>
+  </div>
+
+  <footer>
+    <span>Runs in your browser. Pasted HTML is read in this tab and never uploaded.</span>
+    <span>MLforSEO Academy</span>
+  </footer>
+</div>
+</div>
+
+<script>
+/* ===========================================================================================
+   The analysis core. It is self-contained on purpose: the bookmarklet and the console snippet
+   embed this exact function (via toString), so the tool and the snippet classify links the same
+   way. rawDoc = the HTML the server sent, parsed without running scripts; liveDoc = the page
+   after JavaScript (the live document, or pasted rendered HTML).
+   =========================================================================================== */
+function mlfsLinkCore(rawDoc, liveDoc, pageUrl, opts){
+  opts = opts || {};
+  const SKIP = "mlfs-ilc-overlay";
+  const NAV_JS = /(location|window\.open|navigate|router\.push|goto|href)/i;
+  const NON_PAGE = /^(mailto|tel|sms|callto|fax|data|blob|about|file|ftp|whatsapp|skype|viber|intent):/i;
+  const norm = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+  const bare = h => String(h || "").toLowerCase().replace(/^www\./, "");
+  const site = h => { const p = bare(h).split("."); return p.slice(p.length > 2 && p[p.length-2].length <= 3 && p[p.length-1].length === 2 ? -3 : -2).join("."); };
+
+  function detectUrl(doc){
+    if (!doc || !doc.querySelector) return "";
+    const c = doc.querySelector('link[rel~="canonical"][href]') || doc.querySelector('meta[property="og:url"][content]');
+    return c ? (c.getAttribute("href") || c.getAttribute("content") || "") : "";
+  }
+  let page = null;
+  for (const cand of [pageUrl, detectUrl(rawDoc), detectUrl(liveDoc)]){
+    try { if (cand){ const u = new URL(cand); if (/^https?:$/.test(u.protocol)){ page = u; break; } } } catch(e){}
+  }
+  const pageBase = page ? page.href : "https://page.invalid/";
+  const pageNoHash = pageBase.split("#")[0];
+
+  function resolve(href, base){
+    try { const u = new URL(href, base); return /^https?:$/.test(u.protocol) ? u : null; } catch(e){ return null; }
+  }
+  function isInternal(u){
+    if (!u) return true;                 // a pseudo-link with no URL: assume it's your own navigation
+    const h = bare(u.hostname), p = page ? bare(page.hostname) : "page.invalid";
+    return h === p || (!!opts.subdomains && site(h) === site(p));
+  }
+  function baseFor(doc){
+    const b = doc.querySelector("base[href]");
+    try { return b ? new URL(b.getAttribute("href"), pageBase).href : pageBase; } catch(e){ return pageBase; }
+  }
+  // An article's own header or footer is part of the content, not the page header or footer.
+  const inContent = n => !!(n.parentElement && n.parentElement.closest("article, main, aside, [role=main]"));
+  const HINTS = [
+    ["nav", /(^|[\s_-])(nav|navbar|navigation|menu|breadcrumbs?)([\s_-]|$)/],
+    ["header", /(^|[\s_-])(header|masthead|topbar)([\s_-]|$)/],
+    ["footer", /(^|[\s_-])(footer|colophon)([\s_-]|$)/],
+    ["aside", /(^|[\s_-])(sidebar|aside|widget-area)([\s_-]|$)/],
+    ["content", /(^|[\s_-])(content|entry|article|post-body)([\s_-]|$)/]
+  ];
+  // Where on the page: the nearest landmark element, or a class/id hint when the theme has no landmarks.
+  function where(el){
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement){
+      const tag = n.localName, role = (n.getAttribute("role") || "").toLowerCase();
+      let hit = "";
+      if (tag === "noscript") return "noscript";
+      if (tag === "nav" || role === "navigation") hit = "nav";
+      else if (tag === "header" || role === "banner") hit = "header";
+      else if (tag === "footer" || role === "contentinfo") hit = "footer";
+      else if (tag === "aside" || role === "complementary") hit = "aside";
+      else if (tag === "main" || tag === "article" || role === "main") hit = "content";
+      else if (n !== el){
+        const h = ((n.id || "") + " " + (typeof n.className === "string" ? n.className : "")).toLowerCase();
+        for (const pair of HINTS){ if (pair[1].test(h)){ hit = pair[0]; break; } }
+      }
+      if ((hit === "header" || hit === "footer") && inContent(n)) hit = "";
+      if (hit) return hit;
+    }
+    return "body";
+  }
+  function anchorText(el){
+    let t = norm(el.textContent);
+    if (!t){ const img = el.querySelector("img[alt]"); if (img) t = norm(img.getAttribute("alt")); }
+    if (!t) t = norm(el.getAttribute("aria-label") || el.getAttribute("title") || "");
+    return t.length > 140 ? t.slice(0, 137) + "..." : t;
+  }
+  const quoted = s => { const m = String(s || "").match(/['"]([^'"]*\/[^'"]*)['"]/); return m ? m[1] : ""; };
+
+  function collect(doc, side){
+    const out = []; let skipped = 0;
+    if (!doc || !doc.querySelectorAll) return {out, skipped};
+    const base = baseFor(doc);
+    const root = doc.body || doc.documentElement;
+    if (!root) return {out, skipped};
+    function push(el, href, target, crawl, issue){
+      const u = target && typeof target === "object" ? target : (target ? resolve(target, base) : null);
+      let url = u ? u.href : "";
+      if (u && crawl !== "jump") url = url.split("#")[0];
+      const rel = norm(el.getAttribute("rel")).toLowerCase().split(" ")
+        .filter(r => r === "nofollow" || r === "ugc" || r === "sponsored").join(" ");
+      out.push({url, href: href == null ? "" : String(href), anchor: anchorText(el), where: where(el),
+                crawl, issue, rel, internal: isInternal(u), tag: el.localName});
+    }
+    const SEL = "a, area, [onclick], [data-href], [routerlink], [ng-reflect-router-link], span[href], div[href], li[href], button[href]";
+    root.querySelectorAll(SEL).forEach(el => {
+      if (el.closest("#" + SKIP)) return;
+      if (el.namespaceURI && el.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
+      if (side === "rendered" && el.closest("noscript")) return;
+      const tag = el.localName, attr = n => el.getAttribute(n);
+      const alt = attr("routerlink") || attr("ng-reflect-router-link") || attr("data-href") || attr("data-route") || quoted(attr("onclick"));
+      if (tag === "a" || tag === "area"){
+        const href = attr("href");
+        if (href === null){
+          if (!norm(el.textContent) && !el.querySelector("img") && !alt && !attr("onclick")) return;   // a named anchor
+          push(el, "", alt, "no", "<a> without an href");
+          return;
+        }
+        const h = href.trim();
+        if (/^javascript:/i.test(h)){ push(el, h, alt || quoted(h), "no", "javascript: link"); return; }
+        if (h === ""){ push(el, h, pageNoHash, "jump", "Empty href (points to this page)"); return; }
+        if (h === "#" || /^#[!\/]/.test(h)){ push(el, h, alt, "no", h === "#" ? 'href="#" only' : "Hash route (#/ or #!)"); return; }
+        if (h[0] === "#"){ push(el, h, pageNoHash + h, "jump", "Same-page jump"); return; }
+        if (NON_PAGE.test(h)){ skipped++; return; }
+        const u = resolve(h, base);
+        if (!u){
+          if (/^[a-z][a-z0-9+.-]*:/i.test(h)){ skipped++; return; }
+          push(el, h, null, "no", "The href isn't a usable URL"); return;
+        }
+        if (u.hash && u.href.split("#")[0] === pageNoHash){ push(el, h, u, "jump", "Same-page jump"); return; }
+        push(el, h, u, "yes", "");
+        return;
+      }
+      // Not an <a>: onclick navigation, data-href, router attributes, or an href on a non-link element.
+      if (el.closest("a[href]") || el.querySelector("a[href]")) return;   // a real link is already there
+      const oc = attr("onclick");
+      const target = attr("href") || alt;
+      if (!target) return;
+      if (oc && !NAV_JS.test(oc) && !attr("href") && !attr("data-href") && !attr("routerlink")) return;
+      push(el, target, target, "no",
+           oc ? "onclick only, no <a href>" : "No <a> element (" + (attr("href") ? "href" : attr("data-href") ? "data-href" : "router link") + " on a <" + tag + ">)");
+    });
+    return {out, skipped};
+  }
+
+  const R = collect(rawDoc, "raw"), L = collect(liveDoc, "rendered");
+  const low = s => s.toLowerCase();
+
+  // Pass 1: the same link (state, target, anchor, landmark) on both sides.
+  const groups = new Map();
+  function add(list, side){
+    for (const r of list){
+      const k = [r.crawl, r.url || "-", low(r.anchor), r.where].join("|");
+      let g = groups.get(k);
+      if (!g){ g = {rec: r, rawRec: null, raw: 0, rendered: 0, how: ""}; groups.set(k, g); }
+      g[side]++;
+      if (side === "raw" && !g.rawRec) g.rawRec = r;
+      if (side === "rendered") g.rec = r;
+    }
+  }
+  add(R.out, "raw"); add(L.out, "rendered");
+  let rows = [...groups.values()];
+
+  // Pass 2 and 3: pair what's left. Same target and anchor in a different place = moved;
+  // same anchor in the same place with a different target or state = changed by JavaScript.
+  function pair(keyFn, how){
+    const liveOnly = new Map();
+    rows.filter(g => !g.raw && g.rendered).forEach(g => {
+      const k = keyFn(g.rec); if (!k) return;
+      if (!liveOnly.has(k)) liveOnly.set(k, []);
+      liveOnly.get(k).push(g);
+    });
+    const drop = new Set();
+    rows.filter(g => g.raw && !g.rendered).forEach(g => {
+      const k = keyFn(g.rawRec || g.rec); const list = k && liveOnly.get(k);
+      if (!list || !list.length) return;
+      const m = list.shift();
+      m.raw = g.raw; m.rawRec = g.rawRec || g.rec; m.how = how; drop.add(g);
+    });
+    rows = rows.filter(g => !drop.has(g));
+  }
+  pair(r => [r.crawl, r.url || "-", low(r.anchor)].join("|"), "moved");
+  pair(r => r.anchor ? [low(r.anchor), r.where].join("|") : "", "changed");
+
+  const rawUrls = new Set(R.out.filter(r => r.crawl === "yes").map(r => r.url));
+  const W = {"nav":"nav", "header":"header", "content":"content", "aside":"aside", "footer":"footer", "body":"body", "noscript":"noscript"};
+  rows = rows.map(g => {
+    const r = g.rec, rr = g.rawRec || r;
+    let status = g.raw && g.rendered ? "both" : g.rendered ? "js" : "raw";
+    let crawl = g.rendered ? r.crawl : rr.crawl;
+    let issue = g.rendered ? r.issue : rr.issue;
+    const notes = [];
+    const rawCrawl = g.raw ? rr.crawl : "";
+    if (g.how === "moved") notes.push("In " + W[rr.where] + " in the raw HTML, in " + W[r.where] + " after JavaScript");
+    if (g.how === "changed"){
+      if (rr.crawl !== "yes" && r.crawl === "yes"){ status = "js"; notes.push("In the raw HTML without a usable href (" + rr.issue + "); JavaScript adds it"); }
+      else if (rr.crawl === "yes" && r.crawl !== "yes"){ notes.push("JavaScript removes the working href that the raw HTML had"); }
+      else if (rr.url !== r.url){ notes.push("JavaScript changes the URL; the raw HTML had " + (rr.url || rr.href || "no URL")); }
+    }
+    if (status === "js" && crawl === "yes") notes.push(rawUrls.has(r.url) ? "The URL is also linked elsewhere in the raw HTML" : "The raw HTML doesn't link to this URL anywhere");
+    if (status === "raw") notes.push("Removed or replaced by JavaScript");
+    if (r.rel) notes.push("rel=" + r.rel);
+    return {url: r.url, href: r.href, anchor: r.anchor, where: r.where, inRaw: g.raw, inRendered: g.rendered,
+            rawCrawlable: rawCrawl, status, crawlable: crawl, issue, note: notes.join(". "), rel: r.rel,
+            internal: r.internal, urlInRaw: !!r.url && rawUrls.has(r.url)};
+  });
+  const RANK = {no: 0, yes: 1, jump: 2}, SR = {js: 0, raw: 1, both: 2}, WR = {nav: 0, header: 1, content: 2, aside: 3, footer: 4, body: 5, noscript: 6};
+  rows.sort((a, b) => {
+    const pa = a.crawlable === "no" ? 0 : a.status === "js" ? 1 : a.status === "raw" ? 2 : a.crawlable === "jump" ? 4 : 3;
+    const pb = b.crawlable === "no" ? 0 : b.status === "js" ? 1 : b.status === "raw" ? 2 : b.crawlable === "jump" ? 4 : 3;
+    return pa - pb || (WR[a.where] - WR[b.where]) || (SR[a.status] - SR[b.status]) || (RANK[a.crawlable] - RANK[b.crawlable]);
+  });
+
+  return {url: page ? page.href : "", urlGuessed: !pageUrl && !!page, rows,
+          skipped: R.skipped + L.skipped, rawFound: R.out.length, renderedFound: L.out.length};
+}
+
+/* Counts and the plain-language verdict. Also embedded in the snippet. */
+function mlfsLinkSummary(result, opts){
+  opts = opts || {};
+  const rows = result.rows.filter(r => r.internal || opts.external);
+  const pl = (n, one, many) => n + " " + (n === 1 ? one : many);
+  const s = {
+    total: rows.filter(r => r.crawlable !== "jump").length,
+    inRaw: rows.filter(r => r.inRaw && r.rawCrawlable === "yes").length,
+    js: rows.filter(r => r.status === "js" && r.crawlable === "yes").length,
+    jsNew: rows.filter(r => r.status === "js" && r.crawlable === "yes" && !r.urlInRaw).length,
+    notCrawlable: rows.filter(r => r.crawlable === "no").length,
+    gone: rows.filter(r => r.status === "raw").length,
+    jumps: rows.filter(r => r.crawlable === "jump").length
+  };
+  const lines = []; let level = "good";
+  if (s.notCrawlable){
+    level = "crit";
+    lines.push(pl(s.notCrawlable, "link", "links") + " can't be reliably followed by Google: " + (s.notCrawlable === 1 ? "it isn't" : "they aren't") + " an <a> element with a real href (onclick, javascript:, # or no href at all).");
+  }
+  if (s.js){
+    if (level === "good") level = "warn";
+    lines.push(pl(s.js, "internal link only exists", "internal links only exist") + " after JavaScript runs. Google can find " + (s.js === 1 ? "it" : "them") + " once it renders the page, but rendering can come later than the crawl and not every crawler runs JavaScript. " +
+      (s.jsNew ? pl(s.jsNew, "of them points to a URL", "of them point to URLs") + " that the raw HTML doesn't link to at all." : "Each of those URLs is also linked somewhere in the raw HTML."));
+  }
+  if (s.gone){
+    if (level === "good") level = "warn";
+    lines.push(pl(s.gone, "link is", "links are") + " in the server HTML but gone after JavaScript runs. Google indexes the rendered page, so check that's intended.");
+  }
+  if (!lines.length) lines.push(s.total ? "Every internal link on this page is in the server HTML as a crawlable <a href>. Nothing here depends on JavaScript." : "No internal links were found on this page.");
+  const headline = level === "good" ? "Your internal links are in the HTML" : level === "crit" ? "Fix the links Google can't follow first" : "Some links depend on JavaScript";
+  return {stats: s, level, headline, lines};
+}
+
+/* The bookmarklet / console snippet. Runs on the user's own page: fetches location.href (same origin,
+   so no CORS problem), compares it with the live DOM and shows a summary with a "Copy JSON" button.
+   Self-contained: it receives the core and summary functions as arguments. */
+async function mlfsSnippetMain(core, summary){
+  const ID = "mlfs-ilc-overlay", TOOL = "https://academy.mlforseo.com/tools/internal-link-checker/";
+  const old = document.getElementById(ID); if (old) old.remove();
+  let text = "", status = 0, finalUrl = location.href;
+  try {
+    const res = await fetch(location.href, {cache: "no-store", credentials: "same-origin", headers: {"Accept": "text/html,application/xhtml+xml"}});
+    status = res.status; finalUrl = res.url || location.href; text = await res.text();
+  } catch (e){
+    alert("MLforSEO link checker: this page couldn't download its own HTML (" + e.message + "). Use the paste mode in the tool instead.");
+    return;
+  }
+  const rawDoc = new DOMParser().parseFromString(text, "text/html");
+  const result = core(rawDoc, document, location.href.split("#")[0], {});
+  result.source = "mlforseo-internal-link-checker"; result.v = 1;
+  result.checked = new Date().toISOString(); result.httpStatus = status; result.title = document.title;
+  if (finalUrl.split("#")[0] !== location.href.split("#")[0]) result.redirectedTo = finalUrl;
+  window.mlfsLinkCheck = result;
+  const sum = summary(result, {});
+  try { console.table(result.rows.filter(r => r.internal).map(r => ({link: r.url || r.href, anchor: r.anchor, where: r.where, raw: r.inRaw, rendered: r.inRendered, crawlable: r.crawlable, issue: r.issue}))); } catch (e){}
+
+  const el = (tag, css, txt) => { const n = document.createElement(tag); if (css) n.setAttribute("style", css); if (txt != null) n.textContent = txt; return n; };
+  const host = el("div", "position:fixed;top:12px;right:12px;z-index:2147483647;");
+  host.id = ID;
+  const root = host.attachShadow ? host.attachShadow({mode: "open"}) : host;
+  const C = {ink: "#1A0B32", muted: "#6B5F80", line: "#E4DDF0", accent: "#8448ef", good: "#2E8B6F", warn: "#D98324", crit: "#C4384F"};
+  const box = el("div", "all:initial;display:block;box-sizing:border-box;width:min(420px,calc(100vw - 24px));max-height:80vh;overflow:auto;background:#fff;color:" + C.ink + ";font:14px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;border:1px solid " + C.line + ";border-top:4px solid " + C[sum.level === "good" ? "good" : sum.level === "crit" ? "crit" : "warn"] + ";border-radius:6px;box-shadow:0 12px 40px -12px rgba(26,11,50,.45);padding:16px 18px;");
+  box.appendChild(el("div", "font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:" + C.muted + ";font-weight:600;", "MLforSEO internal link checker"));
+  box.appendChild(el("div", "font-size:18px;font-weight:700;margin:4px 0 8px;", sum.headline));
+  const grid = el("div", "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;");
+  [["Internal links", sum.stats.total, C.accent], ["In the raw HTML", sum.stats.inRaw, C.good],
+   ["Only after JavaScript", sum.stats.js, sum.stats.js ? C.warn : C.good], ["Not crawlable", sum.stats.notCrawlable, sum.stats.notCrawlable ? C.crit : C.good]].forEach(t => {
+    const c = el("div", "border:1px solid " + C.line + ";border-top:3px solid " + t[2] + ";border-radius:4px;padding:8px 10px;");
+    c.appendChild(el("div", "font-size:11px;color:" + C.muted + ";font-weight:600;text-transform:uppercase;letter-spacing:.04em;", t[0]));
+    c.appendChild(el("div", "font-size:22px;font-weight:800;", String(t[1])));
+    grid.appendChild(c);
+  });
+  box.appendChild(grid);
+  sum.lines.forEach(l => box.appendChild(el("p", "margin:0 0 8px;font-size:13px;", l)));
+  const path = r => { if (!r.url) return r.href || ""; try { const u = new URL(r.url); return u.pathname + u.search; } catch (e){ return r.url; } };
+  const issues = result.rows.filter(r => r.internal && (r.crawlable === "no" || r.status !== "both") && r.crawlable !== "jump").slice(0, 12);
+  if (issues.length){
+    const ul = el("ul", "margin:4px 0 10px;padding-left:18px;font-size:12px;");
+    issues.forEach(r => ul.appendChild(el("li", "margin-bottom:3px;", (r.crawlable === "no" ? "Not crawlable" : r.status === "js" ? "JavaScript only" : "Gone after JS") + " · " + r.where + " · “" + (r.anchor || "(no text)") + "” " + path(r))));
+    box.appendChild(ul);
+  }
+  if (result.redirectedTo) box.appendChild(el("p", "margin:0 0 8px;font-size:12px;color:" + C.warn + ";", "The re-fetch was redirected to " + result.redirectedTo + ", so the raw side may be a different page."));
+  if (status && status !== 200) box.appendChild(el("p", "margin:0 0 8px;font-size:12px;color:" + C.warn + ";", "The re-fetch returned HTTP " + status + "."));
+  const msg = el("div", "font-size:12px;color:" + C.muted + ";margin-top:8px;", "Full table, filters and CSV: copy the JSON and paste it into the checker.");
+  const row = el("div", "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;");
+  const btn = (label, primary) => el("button", "all:initial;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:3px;border:1px solid " + (primary ? C.accent : C.ink) + ";background:" + (primary ? C.accent : "#fff") + ";color:" + (primary ? "#fff" : C.ink) + ";", label);
+  const copyBtn = btn("Copy JSON for the tool", true), openBtn = btn("Open the checker", false), closeBtn = btn("Close", false);
+  const json = JSON.stringify(result);
+  copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(json); msg.textContent = "Copied. Paste it into the checker."; }
+    catch (e){
+      const ta = el("textarea", "width:100%;height:90px;font:11px monospace;margin-top:8px;box-sizing:border-box;");
+      ta.value = json; box.appendChild(ta); ta.focus(); ta.select();
+      msg.textContent = "Your browser blocked the clipboard: the JSON is selected below, copy it with Ctrl+C or Cmd+C.";
+    }
+  };
+  openBtn.onclick = () => window.open(TOOL, "_blank", "noopener");
+  closeBtn.onclick = () => host.remove();
+  row.appendChild(copyBtn); row.appendChild(openBtn); row.appendChild(closeBtn);
+  box.appendChild(row); box.appendChild(msg);
+  root.appendChild(box);
+  document.body.appendChild(host);
+  return result;
+}
+
+/* =============================== the tool page =============================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SNIPPET = "(" + mlfsSnippetMain.toString() + ")(" + mlfsLinkCore.toString() + "," + mlfsLinkSummary.toString() + ");";
+
+// void: a javascript: URL that returns a value would replace the page with it.
+$("bm").href = "javascript:" + encodeURIComponent("void " + SNIPPET.replace(/;$/, ""));
+$("bm").addEventListener("click", e => { e.preventDefault(); $("snipStatus").innerHTML = "<strong>Drag it to your bookmarks bar</strong>, then click it on the page you want to check."; });
+$("snippetCode").value = SNIPPET;
+$("copySnippet").onclick = async () => {
+  try { await navigator.clipboard.writeText(SNIPPET); $("snipStatus").innerHTML = "<strong>Copied.</strong> Open your page, open the console (F12, or Cmd+Option+J on a Mac), paste and press Enter."; }
+  catch (e){ $("snipStatus").textContent = "Your browser blocked the clipboard: open “See the snippet code” and copy it from there."; }
+};
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("pane-snippet").hidden = b.dataset.mode !== "snippet";
+  $("pane-paste").hidden = b.dataset.mode !== "paste";
+});
+
+/* ---- built-in sample: a blog post on a fictional running shop, before and after its JavaScript.
+   Tags that the page build strips (html, head, body, meta, link, script) start with a unicode escape for the less-than sign. ---- */
+const SAMPLE_URL = "https://www.example.com/blog/how-to-choose-running-shoes/";
+const SAMPLE_HEAD = `\u003c!doctype html>
+\u003chtml lang="en">\u003chead>\u003cmeta charset="utf-8">
+\u003ctitle>How to choose running shoes | Example Running Co.\u003c/title>
+\u003clink rel="canonical" href="https://www.example.com/blog/how-to-choose-running-shoes/">
+\u003cscript src="/assets/app.js" defer>\u003c/script>
+\u003cscript src="https://cdn.linkapp.example/inject.js" async>\u003c/script>
+\u003c/head>\u003cbody>`;
+const SAMPLE_RAW = SAMPLE_HEAD + `
+\u003cheader class="site-header">
+  <a href="/" class="logo"><img src="/logo.svg" alt="Example Running Co."></a>
+  <nav aria-label="Main">
+    <a class="menu-toggle">Menu</a>
+    <ul>
+      <li><a href="/running-shoes/">Running shoes</a></li>
+      <li><a href="/trail-shoes/">Trail shoes</a></li>
+      <li><a href="/sale/">Sale</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+  </nav>
+\u003c/header>
+<main>
+  <nav class="breadcrumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / How to choose running shoes</nav>
+  <article>
+    <h1>How to choose running shoes</h1>
+    <p><a href="#sizing">Jump to sizing</a></p>
+    <p>Start with your gait. Our <a href="/guides/pronation/">pronation guide</a> explains the three types, and most runners do well in <a href="/running-shoes/neutral/">neutral running shoes</a>.</p>
+    <p>If you run off-road, trail running needs more grip and a tougher upper.</p>
+    <h2 id="sizing">Sizing</h2>
+    <p>Check the <span class="text-link" onclick="location.href='/size-guide/'">size guide</span> before you order, and remember our <a href="javascript:void(0)" data-href="/returns/">free returns</a>.</p>
+    <div id="related-products" data-product-ids="112,245,318"></div>
+    <div class="reviews"><a href="#">Load more reviews</a></div>
+  </article>
+  <aside class="sidebar">
+    <h2>Popular posts</h2>
+    <ul>
+      <li><a href="/blog/marathon-shoes/">Best marathon shoes</a></li>
+      <li><a href="/blog/first-10k/">Your first 10K</a></li>
+    </ul>
+  </aside>
+</main>
+<footer class="site-footer">
+  <a href="/about/">About us</a> <a href="/delivery/">Delivery</a> <a href="/contact/">Contact</a>
+  <a data-route="/stores/">Find a store</a>
+  <a href="https://www.instagram.com/example">Instagram</a> <a href="mailto:hello@example.com">Email us</a>
+</footer>
+\u003c/body>\u003c/html>`;
+const SAMPLE_RENDERED = SAMPLE_HEAD + `
+\u003cheader class="site-header">
+  <a href="/" class="logo"><img src="/logo.svg" alt="Example Running Co."></a>
+  <nav aria-label="Main">
+    <a class="menu-toggle" aria-expanded="false">Menu</a>
+    <ul>
+      <li><a href="/running-shoes/">Running shoes</a></li>
+      <li><a href="/trail-shoes/">Trail shoes</a></li>
+      <li><a href="/sale/">Sale</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li class="mega"><a href="/running-shoes/carbon-plate/">Carbon-plate shoes</a></li>
+    </ul>
+  </nav>
+\u003c/header>
+<main>
+  <nav class="breadcrumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / How to choose running shoes</nav>
+  <article>
+    <h1>How to choose running shoes</h1>
+    <p><a href="#sizing">Jump to sizing</a></p>
+    <p>Start with your gait. Our <a href="/guides/pronation/">pronation guide</a> explains the three types, and most runners do well in <a href="/running-shoes/neutral/">neutral running shoes</a>.</p>
+    <p>If you run off-road, <a href="/trail-shoes/" class="lk-auto">trail running</a> needs more grip and a tougher upper.</p>
+    <h2 id="sizing">Sizing</h2>
+    <p>Check the <span class="text-link" onclick="location.href='/size-guide/'">size guide</span> before you order, and remember our <a href="javascript:void(0)" data-href="/returns/">free returns</a>.</p>
+    <div id="related-products" data-product-ids="112,245,318">
+      <h2>You might also like</h2>
+      <div class="card" onclick="window.location='/products/cloudrunner-2/'">Cloudrunner 2</div>
+      <div class="card"><a href="/products/trailblazer-gtx/">Trailblazer GTX</a></div>
+      <div class="card"><a href="/products/tempo-lite/">Tempo Lite</a></div>
+    </div>
+    <div class="reviews"><a href="#">Load more reviews</a></div>
+  </article>
+  <aside class="sidebar">
+    <h2>Recommended for you</h2>
+    <ul>
+      <li><a href="/blog/first-10k/">Your first 10K</a></li>
+      <li><a href="/blog/carbon-plates-explained/">Carbon plates, explained</a></li>
+    </ul>
+  </aside>
+</main>
+<footer class="site-footer">
+  <a href="/about/">About us</a> <a href="/delivery/">Delivery</a> <a href="/contact/">Contact</a>
+  <a href="/stores/" data-route="/stores/">Find a store</a>
+  <a href="https://www.instagram.com/example">Instagram</a> <a href="mailto:hello@example.com">Email us</a>
+  <div id="chat-widget"><a href="https://chat.widget.example/start">Chat with us</a></div>
+</footer>
+\u003c/body>\u003c/html>`;
+
+/* ---- run ---- */
+let RESULT = null, FILTER = "all", WHERE = "all";
+const opts = () => ({external: $("optExternal").checked, subdomains: $("optSub").checked});
+const parse = html => new DOMParser().parseFromString(html, "text/html");
+let LAST = null;   // how to re-run when an option changes
+
+function runPaste(){
+  const raw = $("rawIn").value.trim(), ren = $("renIn").value.trim();
+  if (!raw || !ren){ $("pasteStatus").innerHTML = "<strong>Paste both versions first:</strong> the raw HTML and the rendered HTML."; return; }
+  const res = mlfsLinkCore(parse(raw), parse(ren), $("pageUrl").value.trim(), opts());
+  res.source = "paste";
+  LAST = runPaste;
+  $("pasteStatus").innerHTML = res.url
+    ? (res.urlGuessed ? "Page URL taken from the canonical tag: <strong>" + esc(res.url) + "</strong>" : "Checked against <strong>" + esc(res.url) + "</strong>")
+    : "<strong>No page URL or canonical tag found</strong>, so only relative links count as internal. Add the URL above for a full check.";
+  show(res);
+}
+function runJson(){
+  let data;
+  try { data = JSON.parse($("jsonIn").value.trim()); }
+  catch (e){ $("jsonStatus").innerHTML = "<strong>That isn't valid JSON.</strong> Copy it again with the snippet's button."; return; }
+  if (!data || !Array.isArray(data.rows)){ $("jsonStatus").innerHTML = "<strong>That JSON didn't come from the snippet</strong> (no rows found)."; return; }
+  LAST = null;
+  $("jsonStatus").innerHTML = "Results for <strong>" + esc(data.url || "your page") + "</strong>" + (data.checked ? " &middot; checked " + esc(String(data.checked).slice(0, 16).replace("T", " ")) + " UTC" : "");
+  show(data);
+}
+function runSample(){
+  document.querySelector('.tabs button[data-mode="paste"]').click();
+  $("pageUrl").value = SAMPLE_URL; $("rawIn").value = SAMPLE_RAW; $("renIn").value = SAMPLE_RENDERED;
+  runPaste();
+  $("results").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}
+$("compare").onclick = runPaste;
+$("showJson").onclick = runJson;
+$("sampleA").onclick = runSample;
+$("sampleB").onclick = runSample;
+$("clear").onclick = () => { $("rawIn").value = ""; $("renIn").value = ""; $("pageUrl").value = ""; $("results").hidden = true; RESULT = null; };
+$("optExternal").onchange = () => { if (RESULT) render(); };
+$("optSub").onchange = () => { if (LAST) LAST(); else if (RESULT) render(); };
+
+/* ---- render ---- */
+const STATUS = {
+  all: ["All", () => true],
+  js: ["Only after JavaScript", r => r.status === "js"],
+  no: ["Not crawlable", r => r.crawlable === "no"],
+  raw: ["Gone after JavaScript", r => r.status === "raw"],
+  both: ["In both", r => r.status === "both" && r.crawlable === "yes"],
+  jump: ["Same-page jumps", r => r.crawlable === "jump"]
+};
+const PLACES = ["nav", "header", "content", "aside", "footer", "body", "noscript"];
+
+function show(res){
+  RESULT = res; FILTER = "all"; WHERE = "all";
+  render();
+}
+function visible(){ return RESULT.rows.filter(r => r.internal || $("optExternal").checked); }
+
+// Internal links show as a path (shorter, easier to scan); the full URL is in the tooltip and the CSV.
+function shortUrl(r){
+  if (!r.url) return r.href || "(no URL)";
+  if (!r.internal) return r.url;
+  try { const u = new URL(r.url); return u.pathname + u.search + u.hash; } catch (e){ return r.url; }
+}
+function render(){
+  const sum = mlfsLinkSummary(RESULT, opts()), s = sum.stats;
+  $("results").hidden = false;
+  const lvl = {good: "var(--good)", warn: "var(--warn)", crit: "var(--crit)"}[sum.level];
+  $("verdict").style.setProperty("--lvl", lvl);
+  $("verdict").innerHTML = `<h2>${esc(sum.headline)}</h2>${sum.lines.map(l => `<p>${esc(l)}</p>`).join("")}
+    <p class="meta">${esc(RESULT.url || "Page URL unknown")} &middot; ${RESULT.rawFound} link elements in the raw HTML, ${RESULT.renderedFound} after JavaScript${s.jumps ? ` &middot; ${s.jumps} same-page ${s.jumps === 1 ? "jump" : "jumps"}` : ""}${RESULT.skipped ? ` &middot; ${RESULT.skipped} mailto/tel links skipped` : ""}${RESULT.redirectedTo ? ` &middot; the re-fetch was redirected to ${esc(RESULT.redirectedTo)}` : ""}</p>`;
+  $("tiles").innerHTML = [
+    [$("optExternal").checked ? "Links checked" : "Internal links", s.total, "by URL, anchor text and place", "var(--accent)"],
+    ["In the raw HTML", s.inRaw, "crawlable before any JavaScript", "var(--good)"],
+    ["Only after JavaScript", s.js, s.jsNew ? `${s.jsNew} to URLs the raw HTML never links` : "added when the page renders", s.js ? "var(--warn)" : "var(--good)"],
+    ["Not crawlable", s.notCrawlable, "no <a href> Google can follow", s.notCrawlable ? "var(--crit)" : "var(--good)"],
+    ["Gone after JavaScript", s.gone, "in the server HTML only", s.gone ? "var(--warn)" : "var(--good)"]
+  ].map(([k, v, d, c]) => `<div class="tile" style="--lvl:${c}"><div class="k">${esc(k)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+
+  const rows = visible();
+  $("filters").innerHTML = Object.entries(STATUS).map(([k, [label, fn]]) => {
+    const n = rows.filter(fn).length;
+    if (k !== "all" && !n && FILTER !== k) return "";
+    return `<button data-f="${k}" aria-pressed="${FILTER === k}">${esc(label)} (${n})</button>`;
+  }).join("");
+  $("filters").querySelectorAll("button").forEach(b => b.onclick = () => { FILTER = b.dataset.f; render(); });
+  const places = PLACES.filter(p => rows.some(r => r.where === p));
+  $("whereSel").innerHTML = `<option value="all">Everywhere (${rows.length})</option>` +
+    places.map(p => `<option value="${p}"${WHERE === p ? " selected" : ""}>${p} (${rows.filter(r => r.where === p).length})</option>`).join("");
+  $("whereSel").onchange = e => { WHERE = e.target.value; render(); };
+
+  const shown = rows.filter(STATUS[FILTER][1]).filter(r => WHERE === "all" || r.where === WHERE);
+  if (!shown.length){ $("table").innerHTML = `<tbody><tr><td class="empty">No links match this filter.</td></tr></tbody>`; return; }
+  const seen = (n, crawl) => !n ? `<span class="pill off">No</span>` : crawl && crawl !== "yes" && crawl !== "jump" ? `<span class="pill warn">Yes, no href</span>` : `<span class="pill yes">Yes${n > 1 ? " ×" + n : ""}</span>`;
+  const crawlPill = r => r.crawlable === "yes" ? (r.status === "js" ? `<span class="pill warn">After JS</span>` : `<span class="pill yes">Yes</span>`)
+    : r.crawlable === "jump" ? `<span class="pill off">Same page</span>` : `<span class="pill no">No</span>`;
+  $("table").innerHTML = `<thead><tr><th>Link</th><th>Anchor text</th><th>Raw HTML</th><th>Rendered</th><th>Crawlable</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>${shown.slice(0, 1000).map(r => `<tr>
+      <td class="url" title="${esc(r.url || r.href)}">${esc(shortUrl(r))}${!r.internal ? ` <span class="kind">external</span>` : ""}</td>
+      <td class="anchor">${esc(r.anchor || "(no text)")}</td>
+      <td>${seen(r.inRaw, r.rawCrawlable)}</td>
+      <td>${seen(r.inRendered, r.inRendered ? (r.crawlable === "no" ? "no" : "yes") : "")}</td>
+      <td>${crawlPill(r)}</td>
+      <td><span class="kind">${esc(r.where)}</span></td>
+      <td class="notes">${esc([r.issue, r.note].filter(Boolean).join(". "))}</td>
+    </tr>`).join("")}</tbody>`;
+}
+
+/* ---- export ---- */
+async function offerFile(filename, text, mime){
+  const api = (typeof claude !== "undefined" && claude.use) ? await claude.use("downloads").catch(() => null) : null;
+  if (api){ try { await api.save({filename, data: text}); return "saved"; }
+    catch (e){ return e && e.code === "declined" ? "declined" : "failed"; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: mime}));
+  a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000); return "saved";
+}
+const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+$("exportCsv").onclick = async () => {
+  if (!RESULT) return;
+  const cols = ["url", "href", "anchor", "where", "in_raw_html", "in_rendered_page", "status", "crawlable", "issue", "notes", "rel", "internal", "url_linked_in_raw_html"];
+  const lines = [cols.map(q).join(",")].concat(visible().map(r => [r.url, r.href, r.anchor, r.where, r.inRaw, r.inRendered,
+    {both: "in both", js: "only after javascript", raw: "gone after javascript"}[r.status], r.crawlable, r.issue, r.note, r.rel,
+    r.internal ? "yes" : "no", r.urlInRaw ? "yes" : "no"].map(q).join(",")));
+  let host = "page"; try { host = new URL(RESULT.url).hostname.replace(/^www\./, ""); } catch (e){}
+  await offerFile(`internal-links-raw-vs-rendered-${host}.csv`, lines.join("\n"), "text/csv");
+};
+</script>

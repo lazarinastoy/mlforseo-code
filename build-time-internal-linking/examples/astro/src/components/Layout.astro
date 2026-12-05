@@ -1,0 +1,16 @@
+---
+interface Props { title: string; description?: string }
+const { title, description = '' } = Astro.props;
+---
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6">
+    <header><a href="/">Example blog</a></header>
+    <main><slot /></main>
+  </body>
+</html>

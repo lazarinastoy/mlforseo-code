@@ -1,0 +1,23 @@
+{
+  "data": {
+    "productUpdate": {
+      "product": {
+        "id": "gid://shopify/Product/8412345670001",
+        "handle": "first-flush-sencha",
+        "updatedAt": "2026-12-05T10:01:00Z"
+      },
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 10,
+      "actualQueryCost": 10,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 1990,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

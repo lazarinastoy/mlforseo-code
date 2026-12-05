@@ -1,0 +1,74 @@
+{
+  "id": "64b8f2a1c3d4e5f60718293a",
+  "displayName": "Blog Posts",
+  "singularName": "Blog Post",
+  "slug": "blog",
+  "createdOn": "2025-03-04T09:12:44.120Z",
+  "lastUpdated": "2026-11-20T16:02:10.481Z",
+  "fields": [
+    {
+      "id": "64b8f3000000000000000001",
+      "isRequired": true,
+      "type": "PlainText",
+      "displayName": "Name",
+      "isEditable": true,
+      "slug": "name",
+      "helpText": "",
+      "validations": null
+    },
+    {
+      "id": "64b8f3000000000000000002",
+      "isRequired": true,
+      "type": "PlainText",
+      "displayName": "Slug",
+      "isEditable": true,
+      "slug": "slug",
+      "helpText": "",
+      "validations": null
+    },
+    {
+      "id": "64b8f3000000000000000003",
+      "isRequired": false,
+      "type": "PlainText",
+      "displayName": "Summary",
+      "isEditable": true,
+      "slug": "summary",
+      "helpText": "Shown on cards.",
+      "validations": null
+    },
+    {
+      "id": "64b8f3000000000000000004",
+      "isRequired": false,
+      "type": "RichText",
+      "displayName": "Post Body",
+      "isEditable": true,
+      "slug": "post-body",
+      "helpText": "",
+      "validations": null
+    },
+    {
+      "id": "64b8f3000000000000000005",
+      "isRequired": false,
+      "type": "Reference",
+      "displayName": "Category",
+      "isEditable": true,
+      "slug": "category",
+      "helpText": "",
+      "validations": {
+        "collectionId": "64b8f2a1c3d4e5f60718293b"
+      }
+    },
+    {
+      "id": "64b8f3000000000000000006",
+      "isRequired": false,
+      "type": "MultiReference",
+      "displayName": "Related Posts",
+      "isEditable": true,
+      "slug": "related-posts",
+      "helpText": "Up to three hand-picked posts.",
+      "validations": {
+        "collectionId": "64b8f2a1c3d4e5f60718293a"
+      }
+    }
+  ]
+}

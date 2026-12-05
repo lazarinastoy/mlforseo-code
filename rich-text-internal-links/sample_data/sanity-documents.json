@@ -1,0 +1,296 @@
+[
+  {
+    "_id": "post-ml-clustering",
+    "_type": "post",
+    "_rev": "Xk2f9aQ0rT1b",
+    "_createdAt": "2026-11-20T09:00:00Z",
+    "_updatedAt": "2026-11-27T10:15:00Z",
+    "title": "What machine learning clustering is, and where it fits in SEO",
+    "slug": {
+      "_type": "slug",
+      "current": "what-ml-clustering-is-and-where-it-fits-in-seo"
+    },
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b0",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "text": "Where clustering fits",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "m1",
+            "_type": "internalLink",
+            "reference": {
+              "_type": "reference",
+              "_ref": "glossary-k-means"
+            }
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1",
+            "text": "K-means",
+            "marks": [
+              "m1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "text": " is the flagship.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "m2",
+            "_type": "internalLink",
+            "reference": {
+              "_type": "reference",
+              "_ref": "glossary-cosine"
+            }
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "text": "It measures that similarity with metrics like Euclidean distance, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "text": "cosine",
+            "marks": [
+              "m2"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "text": " similarity",
+            "marks": [
+              "m2",
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "text": " or Manhattan distance for numeric data, then groups the most similar points together.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "m3",
+            "_type": "internalLink",
+            "reference": {
+              "_type": "reference",
+              "_ref": "glossary-hierarchical",
+              "_weak": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "text": "This is why the algorithms you reach for on text, spectral clustering, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "text": "hierarchical clustering",
+            "marks": [
+              "m3"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "text": ", LDA, and neural or transformer-based approaches, differ from the K-means and DBSCAN you would use on numbers.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "m4",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/clustering.html"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "text": "For the maths behind each algorithm, the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "text": "scikit-learn clustering guide",
+            "marks": [
+              "m4"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "text": " is still the best free reference.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "m5",
+            "_type": "internalLink",
+            "reference": {
+              "_type": "reference",
+              "_ref": "post-serp-vs-semantic"
+            }
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "text": "Next: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "text": "SERP vs semantic keyword clustering",
+            "marks": [
+              "m5"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "text": ", compared on the same keyword set.",
+            "marks": []
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "courseCard",
+        "_key": "b6",
+        "course": {
+          "_type": "reference",
+          "_ref": "course-internal-linking"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "glossary-k-means",
+    "_type": "glossaryTerm",
+    "_rev": "a1",
+    "title": "K-Means Clustering",
+    "slug": {
+      "_type": "slug",
+      "current": "k-means-clustering"
+    }
+  },
+  {
+    "_id": "glossary-cosine",
+    "_type": "glossaryTerm",
+    "_rev": "a2",
+    "title": "Cosine Similarity",
+    "slug": {
+      "_type": "slug",
+      "current": "cosine-similarity"
+    }
+  },
+  {
+    "_id": "drafts.glossary-hierarchical",
+    "_type": "glossaryTerm",
+    "_rev": "a3",
+    "title": "Hierarchical Clustering",
+    "slug": {
+      "_type": "slug",
+      "current": "hierarchical-clustering"
+    }
+  },
+  {
+    "_id": "post-serp-vs-semantic",
+    "_type": "post",
+    "_rev": "a4",
+    "title": "Keyword clustering: SERP vs semantic",
+    "slug": {
+      "_type": "slug",
+      "current": "keyword-clustering-serp-vs-semantic"
+    }
+  },
+  {
+    "_id": "glossary-dbscan",
+    "_type": "glossaryTerm",
+    "_rev": "a5",
+    "title": "DBSCAN",
+    "slug": {
+      "_type": "slug",
+      "current": "dbscan"
+    }
+  },
+  {
+    "_id": "glossary-spectral",
+    "_type": "glossaryTerm",
+    "_rev": "a6",
+    "title": "Spectral Clustering",
+    "slug": {
+      "_type": "slug",
+      "current": "spectral-clustering"
+    }
+  },
+  {
+    "_id": "post-bertopic",
+    "_type": "post",
+    "_rev": "a7",
+    "title": "Topic modelling for SEO with BERTopic",
+    "slug": {
+      "_type": "slug",
+      "current": "topic-modeling-for-seo-with-bertopic"
+    }
+  }
+]

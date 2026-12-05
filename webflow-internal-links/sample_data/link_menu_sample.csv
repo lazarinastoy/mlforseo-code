@@ -1,0 +1,15 @@
+batch_id,generated_at,status,source_url,target_url,anchor,priority_score,rationale,similarity,qa_flags
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/what-is-keyword-clustering,https://www.example.com/blog/search-intent-guide,search intent,0.91,Passage similarity 0.91; anchor: extractive,0.91,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/what-is-keyword-clustering,https://www.example.com/blog/topic-clusters-for-saas,topic clusters,0.88,Passage similarity 0.88; anchor: llm,0.88,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/search-intent-guide,https://www.example.com/blog/what-is-keyword-clustering,grouping keywords,0.86,Passage similarity 0.86; anchor: extractive,0.86,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/search-intent-guide,https://www.example.com/blog/topic-clusters-for-saas,topic clusters,0.85,Passage similarity 0.85; anchor: llm,0.85,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/topic-clusters-for-saas,https://www.example.com/blog/site-architecture-for-blogs,internal links,0.84,Passage similarity 0.84; anchor: extractive,0.84,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/topic-clusters-for-saas,https://www.example.com/blog/content-audit-checklist,content audit,0.83,Passage similarity 0.83; anchor: llm,0.83,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/content-audit-checklist,https://www.example.com/blog/site-architecture-for-blogs,site architecture,0.82,Passage similarity 0.82; anchor: extractive,0.82,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/site-architecture-for-blogs,https://www.example.com/blog/topic-clusters-for-saas,hub pages,0.8,Passage similarity 0.80; anchor: llm,0.8,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/site-architecture-for-blogs,https://www.example.com/services/seo-audit,click depth,0.79,Passage similarity 0.79; anchor: extractive,0.79,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/pricing,https://www.example.com/blog/content-audit-checklist,content audit,0.78,Passage similarity 0.78; anchor: llm,0.78,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/site-architecture-for-blogs,https://www.example.com/blog/seo-reporting-dashboards,dashboards,0.76,Passage similarity 0.76; anchor: llm,0.76,
+lab38-2026-12-01,2026-12-01T09:00:00Z,approved,https://www.example.com/blog/regex-for-seo,https://www.example.com/blog/search-intent-guide,search intent,0.75,Passage similarity 0.75; anchor: extractive,0.75,
+lab38-2026-12-01,2026-12-01T09:00:00Z,proposed,https://www.example.com/blog/site-architecture-for-blogs,https://www.example.com/blog/what-is-keyword-clustering,keyword clustering,0.77,Passage similarity 0.77; anchor: llm,0.77,
+lab38-2026-12-01,2026-12-01T09:00:00Z,rejected,https://www.example.com/blog/content-audit-checklist,https://www.example.com/blog/site-architecture-for-blogs,crawl,0.7,Passage similarity 0.70; anchor: extractive,0.7,anchor_too_generic

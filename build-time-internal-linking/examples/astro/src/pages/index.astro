@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+import { getSite } from '../lib/links';
+const { pages } = await getSite();
+---
+<Layout title="Example blog">
+  <h1>Example blog</h1>
+  <ul>{pages.map((p) => <li><a href={p.url}>{p.title}</a></li>)}</ul>
+</Layout>

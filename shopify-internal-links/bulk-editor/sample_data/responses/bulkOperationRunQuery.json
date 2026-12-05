@@ -1,0 +1,23 @@
+{
+  "data": {
+    "bulkOperationRunQuery": {
+      "bulkOperation": {
+        "id": "gid://shopify/BulkOperation/720918218",
+        "status": "CREATED",
+        "type": "QUERY"
+      },
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 10,
+      "actualQueryCost": 10,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 1990,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

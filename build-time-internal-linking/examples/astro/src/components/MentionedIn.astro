@@ -1,0 +1,13 @@
+---
+import type { Mention } from '../../../../lib/index.mjs';
+interface Props { title: string; mentions: Mention[] }
+const { title, mentions } = Astro.props;
+---
+{mentions.length > 0 && (
+  <section aria-labelledby="mentions-heading" class="mentions">
+    <h2 id="mentions-heading">Where “{title}” is mentioned</h2>
+    <ul>
+      {mentions.map((m) => <li><a href={m.url}>{m.title}</a></li>)}
+    </ul>
+  </section>
+)}

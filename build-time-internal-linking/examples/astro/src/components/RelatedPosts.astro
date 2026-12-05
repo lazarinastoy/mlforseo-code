@@ -1,0 +1,15 @@
+---
+import type { RelatedLink } from '../../../../lib/index.mjs';
+interface Props { links: RelatedLink[] }
+const { links } = Astro.props;
+---
+{links.length > 0 && (
+  <nav aria-labelledby="related-heading" class="related">
+    <h2 id="related-heading">Related reading</h2>
+    <ul>
+      {links.map((l) => (
+        <li data-pinned={l.pinned ? 'true' : undefined}><a href={l.url}>{l.title}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}

@@ -1,0 +1,5 @@
+{
+  "_comment": "One URL pattern per content type. Storyblok needs none: paths come from the Links API.",
+  "contentful": { "glossaryTerm": "/glossary-term/{slug}/", "blogPost": "/blog/{slug}/" },
+  "sanity": { "glossaryTerm": "/glossary-term/{slug}/", "post": "/blog/{slug}/" }
+}

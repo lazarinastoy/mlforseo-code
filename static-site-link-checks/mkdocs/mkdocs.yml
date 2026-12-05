@@ -1,0 +1,17 @@
+# The link-checking parts of an MkDocs config (MkDocs 1.6). Merge into your own mkdocs.yml.
+site_name: My docs
+
+# Any warning stops `mkdocs build`. Same as running `mkdocs build --strict`.
+strict: true
+
+# Turn the link checks up from "info" to "warn", so strict mode fails on them.
+validation:
+  nav:
+    omitted_files: info      # pages not in the nav are fine for most sites
+    not_found: warn          # nav entry pointing at a missing file
+    absolute_links: info
+  links:
+    not_found: warn          # [text](other-page.md) where other-page.md doesn't exist
+    anchors: warn            # [text](page.md#heading) where the heading doesn't exist (1.6+)
+    absolute_links: relative_to_docs   # check /blog/post.md style links too (1.6+)
+    unrecognized_links: warn # links MkDocs can't classify, e.g. a folder without index.md

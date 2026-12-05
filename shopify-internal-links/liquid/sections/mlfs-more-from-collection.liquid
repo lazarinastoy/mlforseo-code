@@ -1,0 +1,66 @@
+{%- comment -%}
+  MLforSEO: "More from this collection", a theme section for the product template.
+  Links the product back to its main collection, and to a few other products in it.
+
+  1. If an editor set a collection in the product metafield custom.primary_collection
+     (type: Collection, a single collection), that collection wins.
+  2. Otherwise the product's first collection that isn't excluded and isn't empty.
+  3. Up to N other products from that collection, never the product being viewed.
+
+  Install: upload this file to the theme's sections/ folder (Online Store > Themes > ... > Edit code >
+  sections > Add a new section), then add "More from this collection" to the product template in the
+  theme editor. Test on a duplicate of your theme first.
+  Undo: remove the section in the theme editor, or switch back to the theme copy.
+{%- endcomment -%}
+{%- liquid
+  assign excluded = section.settings.exclude_handles | default: 'all,frontpage' | remove: ' ' | split: ','
+  assign max = section.settings.products_to_show | default: 4
+  assign primary = product.metafields.custom.primary_collection.value
+  if primary == blank or primary.all_products_count == 0
+    assign primary = nil
+    for c in product.collections
+      if excluded contains c.handle
+        continue
+      endif
+      if c.all_products_count > 0
+        assign primary = c
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if primary -%}
+  {%- assign shown = 0 -%}
+  {%- capture items -%}
+    {%- for p in primary.products -%}
+      {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+      {%- if shown >= max -%}{%- break -%}{%- endif -%}
+      <li class="mlfs-links__item"><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <section class="mlfs-links mlfs-more-from-collection page-width" aria-labelledby="mlfs-mfc-{{ section.id }}">
+    <h2 class="mlfs-links__heading" id="mlfs-mfc-{{ section.id }}">
+      {{- section.settings.heading | default: 'More from' | escape }} <a href="{{ primary.url }}">{{ primary.title | escape }}</a>
+    </h2>
+    {%- if shown > 0 -%}
+      <ul class="mlfs-links__list">{{ items }}</ul>
+    {%- endif -%}
+    <p class="mlfs-links__all"><a href="{{ primary.url }}">See all {{ primary.title | escape }}</a></p>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "More from this collection",
+  "tag": "div",
+  "class": "section-mlfs-more-from-collection",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (the collection name follows it)", "default": "More from" },
+    { "type": "range", "id": "products_to_show", "label": "Products to link", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "exclude_handles", "label": "Collections to skip (handles, comma-separated)", "default": "all,frontpage", "info": "Add sale and seasonal collections. Set an override per product in the metafield custom.primary_collection." }
+  ],
+  "presets": [ { "name": "More from this collection" } ]
+}
+{% endschema %}

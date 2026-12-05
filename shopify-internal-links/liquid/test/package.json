@@ -1,0 +1,8 @@
+{
+  "name": "mlfs-shopify-liquid-tests",
+  "private": true,
+  "type": "module",
+  "description": "Renders the MLforSEO Shopify internal-link snippets against sample data with LiquidJS",
+  "scripts": { "test": "node render_test.mjs" },
+  "dependencies": { "liquidjs": "^10.31.0" }
+}

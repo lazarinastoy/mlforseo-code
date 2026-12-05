@@ -1,0 +1,19 @@
+{
+  "slug": "internal-link-checker",
+  "title": "Internal Link Checker: Raw HTML vs Rendered Page",
+  "short": "See which internal links are in the HTML your server sends, which only appear after JavaScript runs, and which Google can't follow at all. Free, in your browser, no API key.",
+  "course": "ai-powered-internal-linking-audit-and-automation",
+  "lesson": "Module 5",
+  "needs": "Nothing: it runs in your browser. The snippet works on any page you can open in a desktop browser",
+  "cost": "Free",
+  "inputs": "A page you can open (bookmarklet or console snippet), or any page's View Source HTML and its rendered HTML from DevTools",
+  "outputs": "Counts, a plain-language verdict, a filterable table of every link (raw HTML, rendered, crawlable, where on the page) and a CSV export",
+  "how": [
+    "On your own site: drag the Check internal links button to your bookmarks bar, or copy the console snippet.",
+    "Open the page logged out, scroll to the bottom so lazy-loaded blocks appear, then click the bookmark. A summary appears on the page.",
+    "Press Copy JSON for the tool in that summary and paste it here for the full table, filters and CSV.",
+    "For any other page, paste its View Source HTML and its rendered HTML (DevTools, Copy outerHTML on the html element) into the two boxes.",
+    "Fix Not crawlable first, then review Only after JavaScript, starting with links to URLs the raw HTML never links to."
+  ],
+  "note": "Links that JavaScript adds aren't automatically invisible to Google: it follows them once it renders the page, if they're real <a href> links. The risk is delay and the crawlers that don't run JavaScript, so keep the links you depend on in the server HTML."
+}

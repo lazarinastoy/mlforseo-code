@@ -1,0 +1,23 @@
+{
+  "data": {
+    "articleUpdate": {
+      "article": {
+        "id": "gid://shopify/Article/6020000000001",
+        "handle": "how-to-brew-sencha",
+        "updatedAt": "2026-12-05T10:01:00Z"
+      },
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 10,
+      "actualQueryCost": 10,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 1970,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

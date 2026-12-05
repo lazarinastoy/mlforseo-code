@@ -1,0 +1,3 @@
+openpyxl>=3.1
+# only for check_template.py when LibreOffice isn't installed
+formulas>=1.2

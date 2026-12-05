@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "id": "6571a0000000000000000001",
+      "lastPublished": "2026-11-18T10:05:00.000Z",
+      "lastUpdated": "2026-11-18T10:00:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "What Keyword Clustering Is (and When to Use It)",
+        "slug": "what-is-keyword-clustering",
+        "summary": "Group keywords into topics you can build pages for.",
+        "post-body": "<h2>Why cluster keywords at all?</h2><p>A keyword list of a few thousand rows is hard to act on. Clustering groups the rows into topics, so each topic can become one page.</p><h3>Search intent comes first</h3><p>Before you group anything, check the search intent behind each keyword. Two keywords that look alike can need very different pages.</p><ul><li>SERP-based clustering compares the results Google shows.</li><li>Semantic clustering compares meaning with embeddings.</li></ul><p>Once you have clusters, map each one to a page and plan your topic clusters around them.</p>",
+        "category": "6571b0000000000000000001",
+        "related-posts": [
+          "6571a0000000000000000002"
+        ]
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": false
+    },
+    {
+      "id": "6571a0000000000000000002",
+      "lastPublished": "2026-11-18T10:05:00.000Z",
+      "lastUpdated": "2026-11-18T10:00:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "A Practical Guide to Search Intent",
+        "slug": "search-intent-guide",
+        "summary": "How to read intent from the results page.",
+        "post-body": "<p>Search intent is the job a searcher wants done. You can read it from the results page: the formats, the page types and the angles that rank.</p><p>If you're grouping keywords, read <a href=\"/blog/what-is-keyword-clustering\">our keyword clustering guide</a> first.</p><p>Intent also shapes your topic clusters: informational posts feed the hub, commercial pages sit next to it.</p>",
+        "category": "6571b0000000000000000001",
+        "related-posts": []
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": false
+    },
+    {
+      "id": "6571a0000000000000000003",
+      "lastPublished": "2026-11-18T10:05:00.000Z",
+      "lastUpdated": "2026-11-18T10:00:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "Topic Clusters for SaaS Blogs",
+        "slug": "topic-clusters-for-saas",
+        "summary": "Hubs, spokes and the links between them.",
+        "post-body": "<p>A topic cluster is a hub page plus the posts that cover each subtopic. The <a href=\"/glossary/internal-linking\">internal links</a> between them are what make it a cluster.</p><p>Three rules I use:</p><ul><li>Every spoke links up to the hub.</li><li>The hub links down to every spoke.</li><li>Spokes link sideways when a reader would need the other post, and internal links follow the reader.</li></ul><p>Run a content audit once a quarter to find spokes that lost their hub link.</p>",
+        "category": "6571b0000000000000000002",
+        "related-posts": [
+          "6571a0000000000000000001",
+          "6571a0000000000000000002",
+          "6571a0000000000000000006"
+        ]
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": false
+    },
+    {
+      "id": "6571a0000000000000000004",
+      "lastPublished": "2026-11-18T10:05:00.000Z",
+      "lastUpdated": "2026-11-19T14:22:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "The Content Audit Checklist",
+        "slug": "content-audit-checklist",
+        "summary": "Twelve checks for every post on the blog.",
+        "post-body": "<wf-component data-w-id=\"8bb3f36d-2603-9e9f-5bad-636c66e6bf82\" component-id=\"5442c383-ffdb-2ba9-a482-c8008c752856\" name=\"Callout\" prop-2c007099-cf6e-023f-37c6-3a41f6dbee60=\"Before you start\"><wf-prop name=\"18e15bec-b707-e9db-46c8-14860514dfee\" label=\"Body\" type=\"richtext\"><p>Map your site architecture first, so you know which hub each post belongs to.</p></wf-prop></wf-component><p>A content audit tells you what to keep, update, merge or retire. Start from your crawl and your site architecture.</p><ol><li>List every URL.</li><li>Add clicks, impressions and conversions.</li><li>Flag thin and overlapping posts.</li></ol>",
+        "category": "6571b0000000000000000002",
+        "related-posts": []
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": false
+    },
+    {
+      "id": "6571a0000000000000000005",
+      "lastPublished": null,
+      "lastUpdated": "2026-11-18T10:00:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "SEO Reporting Dashboards That People Read",
+        "slug": "seo-reporting-dashboards",
+        "summary": "Draft: dashboards for monthly SEO reporting.",
+        "post-body": "<p>Most SEO dashboards answer questions nobody asked. Start from the decisions your team makes each month.</p>",
+        "category": "6571b0000000000000000003",
+        "related-posts": []
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": true
+    },
+    {
+      "id": "6571a0000000000000000006",
+      "lastPublished": "2026-11-18T10:05:00.000Z",
+      "lastUpdated": "2026-11-18T10:00:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "Site Architecture for Blogs",
+        "slug": "site-architecture-for-blogs",
+        "summary": "Categories, hubs and click depth.",
+        "post-body": "<p>Good blog architecture keeps click depth low, so every post sits within a few clicks of the home page, and groups posts the way readers think.</p><p>Categories should be real pages with their own introductions, not just filters.</p>",
+        "category": "6571b0000000000000000002",
+        "related-posts": [
+          "6571a0000000000000000003"
+        ]
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": false
+    },
+    {
+      "id": "6571a0000000000000000007",
+      "lastPublished": "2026-11-18T10:05:00.000Z",
+      "lastUpdated": "2026-11-25T08:00:00.000Z",
+      "createdOn": "2026-02-10T08:30:00.000Z",
+      "fieldData": {
+        "name": "Regex for SEO: Ten Patterns I Reuse",
+        "slug": "regex-for-seo",
+        "summary": "Copy-paste patterns for Search Console filters.",
+        "post-body": "<p>Regex lets you filter Search Console by search intent, brand or question words.</p><pre><code>^(how|what|why|when)\\b</code></pre><p>The pattern above keeps question queries only.</p>",
+        "category": "6571b0000000000000000001",
+        "related-posts": []
+      },
+      "cmsLocaleId": "64b8f1aa0d0d0d0d0d0d0d01",
+      "isArchived": false,
+      "isDraft": false
+    }
+  ],
+  "pagination": {
+    "limit": 100,
+    "offset": 0,
+    "total": 7
+  }
+}

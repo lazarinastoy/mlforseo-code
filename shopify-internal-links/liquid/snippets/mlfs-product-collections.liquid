@@ -1,0 +1,42 @@
+{%- comment -%}
+  MLforSEO: link a product back to the collections it belongs to, read from product.collections.
+  No metafield and no app needed: Shopify already knows which collections hold the product.
+
+  Usage, on a product template:
+    {% render 'mlfs-product-collections', product: product %}
+    {% render 'mlfs-product-collections', product: product, exclude: 'all,frontpage,sale,new-in', limit: 3 %}
+
+  Parameters
+    product   required, the current product
+    exclude   comma-separated collection handles to leave out (default "all,frontpage").
+              Add your sale, "new in", "best sellers" and other merchandising collections:
+              they change all the time and rarely deserve a permanent link from every product.
+    limit     how many links to show (default 4)
+    label     the text before the links (default "Shop more in")
+
+  Safeguards
+    - skips excluded handles and empty collections
+    - links the collection URL itself (/collections/<handle>), never /collections/<handle>/products/<handle>
+    - prints nothing if no linkable collection is left
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 4
+  assign intro = label | default: 'Shop more in'
+  assign excluded = exclude | default: 'all,frontpage' | split: ','
+  assign shown = 0
+-%}
+{%- capture items -%}
+  {%- for c in product.collections -%}
+    {%- if excluded contains c.handle -%}{%- continue -%}{%- endif -%}
+    {%- if c.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+    {%- if shown >= max -%}{%- break -%}{%- endif -%}
+    <li class="mlfs-links__item"><a href="{{ c.url }}">{{ c.title | escape }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<nav class="mlfs-links mlfs-product-collections" aria-label="{{ intro | escape }}">
+  <p class="mlfs-links__label">{{ intro | escape }}</p>
+  <ul class="mlfs-links__list mlfs-links__list--inline">{{ items }}</ul>
+</nav>
+{%- endif -%}

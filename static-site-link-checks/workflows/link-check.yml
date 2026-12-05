@@ -1,0 +1,46 @@
+# Copy to .github/workflows/link-check.yml in your site's repository.
+#
+# Builds the site on every pull request (and push to main) and fails the check if any internal
+# link or #fragment in the built HTML points nowhere. No network requests: external links are
+# left to link-check-external.yml, so this one is fast and never flaky.
+#
+# Change the three values marked EDIT for your generator:
+#   Astro / Starlight: dist     Next.js (output: 'export'): out     Hugo: public
+#   Eleventy: _site             Gatsby: public                      Docusaurus: build
+#   MkDocs: site (or rely on `mkdocs build --strict`, see the README)
+name: Link check (internal)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  internal-links:
+    runs-on: ubuntu-latest
+    env:
+      OUTPUT_DIR: dist # EDIT: your build output folder
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7 # EDIT: swap for your toolchain (e.g. peaceiris/actions-hugo, actions/setup-python)
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build the site
+        run: npm ci && npm run build # EDIT: your build command
+
+      - name: Check internal links in the built HTML
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # lychee.toml (from this folder) sets offline mode, fragment checks and index.html folders.
+          args: >-
+            --config lychee.toml
+            --root-dir ${{ github.workspace }}/${{ env.OUTPUT_DIR }}
+            '${{ env.OUTPUT_DIR }}/**/*.html'
+          fail: true
+          jobSummary: true

@@ -1,0 +1,13 @@
+{
+  "name": "build-time-internal-linking-astro-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check-links": "lychee --offline --root-dir \"$PWD/dist\" --no-progress 'dist/**/*.html'"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

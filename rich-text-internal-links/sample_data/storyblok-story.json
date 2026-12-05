@@ -1,0 +1,260 @@
+{
+  "story": {
+    "name": "What machine learning clustering is",
+    "id": 610000101,
+    "uuid": "5e4f1b28-9a7d-4e36-8c02-3b6d9f1a4c55",
+    "slug": "what-ml-clustering-is-and-where-it-fits-in-seo",
+    "full_slug": "blog/what-ml-clustering-is-and-where-it-fits-in-seo",
+    "published_at": "2026-11-27T10:15:00.000Z",
+    "content": {
+      "_uid": "c0a1",
+      "component": "post",
+      "title": "What machine learning clustering is, and where it fits in SEO",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Where clustering fits"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "K-means",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "glossary-term/k-means-clustering",
+                      "uuid": "1f0c3a52-7b1e-4d8a-9a51-6c2f0e9b7a11",
+                      "anchor": null,
+                      "target": "_self",
+                      "linktype": "story"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is the flagship."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "It measures that similarity with metrics like Euclidean distance, "
+              },
+              {
+                "type": "text",
+                "text": "cosine similarity",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "glossary-term/cosine-sim",
+                      "uuid": "2a7d9e40-3c5b-4f62-8e17-0b4d6a1c9f22",
+                      "anchor": null,
+                      "target": "_self",
+                      "linktype": "story"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " or Manhattan distance for numeric data, then groups the most similar points together."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This is why the algorithms you reach for on text, spectral clustering, "
+              },
+              {
+                "type": "text",
+                "text": "hierarchical clustering",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "glossary-term/hierarchical-clustering",
+                      "uuid": "3c9b1f73-5e2a-4b80-a6d4-8f1e2c7b0d33",
+                      "anchor": null,
+                      "target": "_self",
+                      "linktype": "story"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", LDA, and neural or transformer-based approaches, differ from the K-means and DBSCAN you would use on numbers."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you only read one section, read "
+              },
+              {
+                "type": "text",
+                "text": "choosing k",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "glossary-term/k-means-clustering",
+                      "uuid": "1f0c3a52-7b1e-4d8a-9a51-6c2f0e9b7a11",
+                      "anchor": "choosing-k",
+                      "target": "_self",
+                      "linktype": "story"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ". For the maths, the "
+              },
+              {
+                "type": "text",
+                "text": "scikit-learn clustering guide",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://scikit-learn.org/stable/modules/clustering.html",
+                      "uuid": null,
+                      "anchor": null,
+                      "target": "_blank",
+                      "linktype": "url"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is still the best free reference."
+              }
+            ]
+          },
+          {
+            "type": "bullet_list",
+            "content": [
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Next: "
+                      },
+                      {
+                        "type": "text",
+                        "text": "SERP vs semantic keyword clustering",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "blog/keyword-clustering-serp-vs-semantic",
+                              "uuid": "4d2e8a91-6f3c-4c19-b7e5-1a9c3d5f2e44",
+                              "anchor": null,
+                              "target": "_self",
+                              "linktype": "story"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ", compared on the same keyword set."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A link to a story that was deleted: "
+                      },
+                      {
+                        "type": "text",
+                        "text": "old clustering notes",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "blog/old-clustering-notes",
+                              "uuid": "7a0b1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c77",
+                              "anchor": null,
+                              "target": "_self",
+                              "linktype": "story"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "blok",
+            "attrs": {
+              "id": "b-course",
+              "body": [
+                {
+                  "_uid": "c1",
+                  "component": "course_card",
+                  "course": "internal-linking"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "related": {
+        "id": "4d2e8a91-6f3c-4c19-b7e5-1a9c3d5f2e44",
+        "url": "",
+        "linktype": "story",
+        "fieldtype": "multilink",
+        "cached_url": "blog/keyword-clustering-serp-vs-semantic"
+      }
+    }
+  },
+  "cv": 1764238500,
+  "rels": [],
+  "links": []
+}

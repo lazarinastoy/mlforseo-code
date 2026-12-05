@@ -1,0 +1,274 @@
+{
+  "product": {
+    "id": 301,
+    "handle": "gift-card",
+    "title": "Gift Card",
+    "url": "/products/gift-card",
+    "available": true,
+    "vendor": "Hilltop Tea Co",
+    "type": "",
+    "collections": [
+      {
+        "id": 1,
+        "handle": "all",
+        "title": "All products",
+        "url": "/collections/all",
+        "all_products_count": 42,
+        "products": [
+          {
+            "id": 101,
+            "handle": "first-flush-sencha",
+            "title": "First Flush Sencha",
+            "url": "/products/first-flush-sencha",
+            "available": true,
+            "vendor": "Hilltop Estates",
+            "type": "Green tea"
+          },
+          {
+            "id": 102,
+            "handle": "toasted-genmaicha",
+            "title": "Toasted Genmaicha",
+            "url": "/products/toasted-genmaicha",
+            "available": true,
+            "vendor": "Hilltop Estates",
+            "type": "Green tea"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "handle": "loose-leaf-sampler",
+        "title": "Loose Leaf Samplers",
+        "url": "/collections/loose-leaf-sampler",
+        "all_products_count": 0,
+        "products": []
+      }
+    ],
+    "metafields": {}
+  },
+  "collections": {
+    "all": {
+      "id": 1,
+      "handle": "all",
+      "title": "All products",
+      "url": "/collections/all",
+      "all_products_count": 42,
+      "products": [
+        {
+          "id": 101,
+          "handle": "first-flush-sencha",
+          "title": "First Flush Sencha",
+          "url": "/products/first-flush-sencha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 102,
+          "handle": "toasted-genmaicha",
+          "title": "Toasted Genmaicha",
+          "url": "/products/toasted-genmaicha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        }
+      ]
+    },
+    "frontpage": {
+      "id": 2,
+      "handle": "frontpage",
+      "title": "Home page",
+      "url": "/collections/frontpage",
+      "all_products_count": 8,
+      "products": [
+        {
+          "id": 101,
+          "handle": "first-flush-sencha",
+          "title": "First Flush Sencha",
+          "url": "/products/first-flush-sencha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        }
+      ]
+    },
+    "japanese-green-tea": {
+      "id": 3,
+      "handle": "japanese-green-tea",
+      "title": "Japanese Green Tea",
+      "url": "/collections/japanese-green-tea",
+      "all_products_count": 6,
+      "products": [
+        {
+          "id": 101,
+          "handle": "first-flush-sencha",
+          "title": "First Flush Sencha",
+          "url": "/products/first-flush-sencha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 102,
+          "handle": "toasted-genmaicha",
+          "title": "Toasted Genmaicha",
+          "url": "/products/toasted-genmaicha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 103,
+          "handle": "shade-grown-gyokuro",
+          "title": "Shade-Grown Gyokuro",
+          "url": "/products/shade-grown-gyokuro",
+          "available": false,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 104,
+          "handle": "ceremonial-matcha",
+          "title": "Ceremonial Matcha",
+          "url": "/products/ceremonial-matcha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 105,
+          "handle": "roasted-hojicha",
+          "title": "Roasted Hojicha",
+          "url": "/products/roasted-hojicha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 106,
+          "handle": "autumn-bancha",
+          "title": "Autumn Bancha",
+          "url": "/products/autumn-bancha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        }
+      ]
+    },
+    "summer-sale": {
+      "id": 4,
+      "handle": "summer-sale",
+      "title": "Summer Sale",
+      "url": "/collections/summer-sale",
+      "all_products_count": 3,
+      "products": [
+        {
+          "id": 101,
+          "handle": "first-flush-sencha",
+          "title": "First Flush Sencha",
+          "url": "/products/first-flush-sencha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        }
+      ]
+    },
+    "teaware": {
+      "id": 5,
+      "handle": "teaware",
+      "title": "Teaware",
+      "url": "/collections/teaware",
+      "all_products_count": 2,
+      "products": [
+        {
+          "id": 201,
+          "handle": "tokoname-kyusu-teapot",
+          "title": "Tokoname Kyusu Teapot",
+          "url": "/products/tokoname-kyusu-teapot",
+          "available": true,
+          "vendor": "Tokoname Studio",
+          "type": "Teaware"
+        },
+        {
+          "id": 202,
+          "handle": "bamboo-matcha-whisk",
+          "title": "Bamboo Matcha Whisk",
+          "url": "/products/bamboo-matcha-whisk",
+          "available": true,
+          "vendor": "Tokoname Studio",
+          "type": "Teaware"
+        }
+      ]
+    },
+    "loose-leaf-sampler": {
+      "id": 6,
+      "handle": "loose-leaf-sampler",
+      "title": "Loose Leaf Samplers",
+      "url": "/collections/loose-leaf-sampler",
+      "all_products_count": 0,
+      "products": []
+    },
+    "hilltop-estates": {
+      "id": 7,
+      "handle": "hilltop-estates",
+      "title": "Hilltop Estates",
+      "url": "/collections/hilltop-estates",
+      "all_products_count": 6,
+      "products": [
+        {
+          "id": 101,
+          "handle": "first-flush-sencha",
+          "title": "First Flush Sencha",
+          "url": "/products/first-flush-sencha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 102,
+          "handle": "toasted-genmaicha",
+          "title": "Toasted Genmaicha",
+          "url": "/products/toasted-genmaicha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        }
+      ]
+    },
+    "matcha": {
+      "id": 8,
+      "handle": "matcha",
+      "title": "Matcha",
+      "url": "/collections/matcha",
+      "all_products_count": 3,
+      "products": [
+        {
+          "id": 104,
+          "handle": "ceremonial-matcha",
+          "title": "Ceremonial Matcha",
+          "url": "/products/ceremonial-matcha",
+          "available": true,
+          "vendor": "Hilltop Estates",
+          "type": "Green tea"
+        },
+        {
+          "id": 202,
+          "handle": "bamboo-matcha-whisk",
+          "title": "Bamboo Matcha Whisk",
+          "url": "/products/bamboo-matcha-whisk",
+          "available": true,
+          "vendor": "Tokoname Studio",
+          "type": "Teaware"
+        }
+      ]
+    }
+  },
+  "section": {
+    "id": "mfc-empty",
+    "settings": {
+      "heading": "More from",
+      "products_to_show": 4,
+      "exclude_handles": "all,frontpage"
+    }
+  }
+}

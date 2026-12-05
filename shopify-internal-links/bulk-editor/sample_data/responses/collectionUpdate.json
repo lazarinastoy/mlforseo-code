@@ -1,0 +1,23 @@
+{
+  "data": {
+    "collectionUpdate": {
+      "collection": {
+        "id": "gid://shopify/Collection/4500000000001",
+        "handle": "japanese-green-tea",
+        "updatedAt": "2026-12-05T10:01:00Z"
+      },
+      "userErrors": []
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 10,
+      "actualQueryCost": 10,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 1980,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

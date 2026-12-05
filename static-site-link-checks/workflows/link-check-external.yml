@@ -1,0 +1,55 @@
+# Copy to .github/workflows/link-check-external.yml (optional).
+#
+# External links break on someone else's schedule, so they get their own weekly run that opens
+# an issue instead of blocking pull requests. It checks the live site's built HTML with network
+# requests on, caching results for a day so reruns don't hammer the same hosts.
+name: Link check (external, weekly)
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    env:
+      OUTPUT_DIR: dist # EDIT
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build # EDIT
+
+      - name: Restore lychee cache
+        uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: cache-lychee-${{ github.sha }}
+          restore-keys: cache-lychee-
+
+      - name: Check all links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --cache --max-cache-age 1d
+            --root-dir ${{ github.workspace }}/${{ env.OUTPUT_DIR }}
+            --index-files index.html
+            --no-progress
+            '${{ env.OUTPUT_DIR }}/**/*.html'
+          fail: false
+
+      - name: Open an issue with the report
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: Broken external links
+          content-filepath: ./lychee/out.md
+          labels: links

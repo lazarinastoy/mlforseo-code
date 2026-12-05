@@ -1,0 +1,44 @@
+{%- comment -%}
+  MLforSEO: related collections from a collection-reference list metafield, as plain <a href> links.
+  Works on product pages and on collection pages.
+
+  Needs a metafield definition on products and/or collections (Settings > Metafields and metaobjects):
+    namespace and key: custom.related_collections    type: Collection, "List of collections"
+
+  Usage:
+    on a product template:     {% render 'mlfs-related-collections', resource: product %}
+    on a collection template:  {% render 'mlfs-related-collections', resource: collection, current: collection %}
+
+  Parameters
+    resource   required, the product or collection that holds the metafield
+    current    the collection being viewed, so it is never linked to itself (collection pages only)
+    limit      how many links to show (default 6)
+    heading    the heading text (default "Related categories")
+
+  Safeguards
+    - skips empty collections (all_products_count is 0), so you never send people or crawlers to an empty page
+    - never links a collection page to itself
+    - prints nothing if no linkable collection is left
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 6
+  assign title = heading | default: 'Related categories'
+  assign refs = resource.metafields.custom.related_collections.value
+  assign shown = 0
+-%}
+{%- capture items -%}
+  {%- for c in refs -%}
+    {%- if c == blank -%}{%- continue -%}{%- endif -%}
+    {%- if current and c.id == current.id -%}{%- continue -%}{%- endif -%}
+    {%- if c.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+    {%- if shown >= max -%}{%- break -%}{%- endif -%}
+    <li class="mlfs-links__item"><a href="{{ c.url }}">{{ c.title | escape }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<nav class="mlfs-links mlfs-related-collections" aria-label="{{ title | escape }}">
+  <h2 class="mlfs-links__heading">{{ title | escape }}</h2>
+  <ul class="mlfs-links__list">{{ items }}</ul>
+</nav>
+{%- endif -%}

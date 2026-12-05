@@ -1,0 +1,21 @@
+// GROQ: fetch a post and dereference every internal link annotation in its body, so the front end
+// gets a type and a slug for each link instead of a bare document id.
+// `internalLink` and `reference` are the names used in Sanity's guide; use the names in your schema.
+
+*[_type == "post" && slug.current == $slug][0]{
+  _id,
+  title,
+  "slug": slug.current,
+  body[]{
+    ...,
+    markDefs[]{
+      ...,
+      _type == "internalLink" => {
+        "target": reference->{ _type, "slug": slug.current }
+      }
+    }
+  }
+}
+
+// With the `published` perspective, a reference to a document that only
+// exists as a draft returns target: null. The resolver reports those as "unresolved".

@@ -1,0 +1,43 @@
+{%- comment -%}
+  MLforSEO: related products from a product-reference list metafield, as plain <a href> links.
+  Rendered by Liquid on the server, so the links are in the page source for every crawler.
+
+  Needs a product metafield definition (Settings > Metafields and metaobjects > Products):
+    namespace and key: custom.related_products    type: Product, "List of products"
+
+  Usage, on a product template (a snippet render, or paste into a Custom Liquid block):
+    {% render 'mlfs-related-products', product: product %}
+    {% render 'mlfs-related-products', product: product, limit: 6, heading: 'Pairs well with', skip_sold_out: true %}
+
+  Parameters
+    product        required, the current product
+    limit          how many links to show (default 4)
+    heading        the heading text (default "Related products")
+    skip_sold_out  true to leave out products that are sold out (default false: sold-out pages still deserve links)
+
+  Safeguards
+    - never links the product to itself
+    - uses item.url, the canonical /products/<handle> URL, never a collection-scoped URL
+    - prints nothing at all if no linkable product is left, so an empty heading never shows
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 4
+  assign title = heading | default: 'Related products'
+  assign refs = product.metafields.custom.related_products.value
+  assign shown = 0
+-%}
+{%- capture items -%}
+  {%- for item in refs -%}
+    {%- if item == blank or item.id == product.id -%}{%- continue -%}{%- endif -%}
+    {%- if skip_sold_out and item.available == false -%}{%- continue -%}{%- endif -%}
+    {%- if shown >= max -%}{%- break -%}{%- endif -%}
+    <li class="mlfs-links__item"><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<nav class="mlfs-links mlfs-related-products" aria-label="{{ title | escape }}">
+  <h2 class="mlfs-links__heading">{{ title | escape }}</h2>
+  <ul class="mlfs-links__list">{{ items }}</ul>
+</nav>
+{%- endif -%}

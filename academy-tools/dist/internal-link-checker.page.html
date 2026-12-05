@@ -1,0 +1,144 @@
+<!-- wp:uagb/container {"block_id":"d86bf72e","variationSelected":true,"isBlockRootParent":true} -->
+<div class="wp-block-uagb-container uagb-block-d86bf72e alignfull uagb-is-root-container"><div class="uagb-container-inner-blocks-wrap"><!-- wp:html -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lazarinastoy/mlforseo-code@main/academy-tools/dist/mlfs-chrome.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lazarinastoy/mlforseo-code@main/academy-tools/dist/internal-link-checker.css">
+<div class="mlfs-page">
+  <p class="mlfs-eyebrow">MLforSEO Academy &middot; AI-powered Internal Linking Audit and Automation</p>
+  <h1>Internal Link Checker: Raw HTML vs Rendered Page</h1>
+  <p class="mlfs-lede">See which internal links are in the HTML your server sends, which only appear after JavaScript runs, and which Google can&#x27;t follow at all. Free, in your browser, no API key.</p>
+
+  <dl class="mlfs-glance">
+      <div><dt>What you need</dt><dd>Nothing: it runs in your browser. The snippet works on any page you can open in a desktop browser</dd></div>
+      <div><dt>Cost</dt><dd>Free</dd></div>
+      <div><dt>Feed it</dt><dd>A page you can open (bookmarklet or console snippet), or any page&#x27;s View Source HTML and its rendered HTML from DevTools</dd></div>
+      <div><dt>You get back</dt><dd>Counts, a plain-language verdict, a filterable table of every link (raw HTML, rendered, crawlable, where on the page) and a CSV export</dd></div>
+  </dl>
+
+  <h2>How to use it</h2>
+  <ol class="mlfs-steps">
+      <li>On your own site: drag the Check internal links button to your bookmarks bar, or copy the console snippet.</li>
+      <li>Open the page logged out, scroll to the bottom so lazy-loaded blocks appear, then click the bookmark. A summary appears on the page.</li>
+      <li>Press Copy JSON for the tool in that summary and paste it here for the full table, filters and CSV.</li>
+      <li>For any other page, paste its View Source HTML and its rendered HTML (DevTools, Copy outerHTML on the html element) into the two boxes.</li>
+      <li>Fix Not crawlable first, then review Only after JavaScript, starting with links to URLs the raw HTML never links to.</li>
+  </ol>
+
+  <p class="mlfs-note"><b>Worth knowing.</b> Links that JavaScript adds aren&#x27;t automatically invisible to Google: it follows them once it renders the page, if they&#x27;re real &lt;a href&gt; links. The risk is delay and the crawlers that don&#x27;t run JavaScript, so keep the links you depend on in the server HTML.</p>
+
+  <div class="mlfs-toolwrap">
+<div class="mlfs-tool" data-theme="light">
+<div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">MLforSEO &middot; AI-powered Internal Linking Audit and Automation</div>
+    <h1>Internal Link Checker: Raw HTML vs Rendered Page</h1>
+    <p>See which internal links are in the HTML your server sends, which only appear after JavaScript runs, and which Google can&rsquo;t follow at all. Runs in your browser, with no API key.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Check a page</h2>
+    <div class="sub">A web page can&rsquo;t download another site&rsquo;s HTML from your browser (browsers block it, a rule called CORS), so there&rsquo;s no URL box here. Use the snippet on a page you can open, or paste the two versions of any page.</div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="pane-snippet" id="tab-snippet" data-mode="snippet">On your own page: snippet</button>
+      <button role="tab" aria-selected="false" aria-controls="pane-paste" id="tab-paste" data-mode="paste">Any page: paste the HTML</button>
+    </div>
+
+    <div id="pane-snippet" role="tabpanel" aria-labelledby="tab-snippet">
+      <ol class="steps">
+        <li>Drag the purple button to your bookmarks bar. Or copy the console snippet instead.</li>
+        <li>Open the page you want to check, ideally logged out or in a private window, and scroll to the bottom so lazy-loaded blocks appear.</li>
+        <li>Click the bookmark (or paste the snippet into the browser console and press Enter). It downloads the page&rsquo;s own HTML again, compares it with what you see, and shows a summary on the page.</li>
+        <li>Press <strong>Copy JSON for the tool</strong> in that summary and paste it below for the full table, filters and CSV.</li>
+      </ol>
+      <div class="actions">
+        <a class="bm" id="bm" href="#" title="Drag me to your bookmarks bar">Check internal links</a>
+        <button class="ghost" id="copySnippet">Copy console snippet</button>
+        <span class="hint" id="snipStatus" aria-live="polite">Drag the button to your bookmarks bar; clicking it here does nothing.</span>
+      </div>
+      <details>
+        <summary>See the snippet code</summary>
+        <textarea id="snippetCode" readonly spellcheck="false" aria-label="Console snippet code"></textarea>
+        <div class="hint">The same code as the bookmark. It reads the page you&rsquo;re on and its own HTML, and sends nothing anywhere. In Chrome you may need to type <code>allow pasting</code> in the console the first time.</div>
+      </details>
+      <div class="field" style="margin-top:16px">
+        <label for="jsonIn">Paste the JSON the snippet copied</label>
+        <textarea id="jsonIn" class="json" spellcheck="false" placeholder='{"source":"mlforseo-internal-link-checker", ...}'></textarea>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="accent" id="showJson">Show the results</button>
+        <button class="ghost" id="sampleA">Try the sample page</button>
+        <span class="hint" id="jsonStatus" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="pane-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+      <div class="field">
+        <label for="pageUrl">Page URL <span class="note">so links to your own domain count as internal; left empty, the canonical tag is used</span></label>
+        <input type="url" id="pageUrl" placeholder="https://www.example.com/blog/post/" spellcheck="false">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="rawIn">1. Raw HTML <span class="note">View Source (Ctrl+U, or Cmd+Option+U on a Mac), select all, copy</span></label>
+          <textarea id="rawIn" spellcheck="false" placeholder="The HTML your server sends, before any JavaScript runs"></textarea>
+        </div>
+        <div class="field">
+          <label for="renIn">2. Rendered HTML <span class="note">DevTools &rarr; Elements, right-click &lt;html&gt;, Copy &rarr; Copy outerHTML</span></label>
+          <textarea id="renIn" spellcheck="false" placeholder="The page after JavaScript has run"></textarea>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="accent" id="compare">Compare links</button>
+        <button class="ghost" id="sampleB">Load the sample page</button>
+        <button class="ghost" id="clear">Clear</button>
+        <span class="hint" id="pasteStatus" aria-live="polite">Nothing is uploaded: both boxes are read in this tab.</span>
+      </div>
+      <div class="keynote">
+        <p>The rendered box also takes the rendered HTML from a crawler that runs JavaScript, or the HTML from Search Console&rsquo;s URL Inspection (View crawled page), which is what Google itself rendered.</p>
+      </div>
+    </div>
+
+    <div class="actions" style="border-top:1px solid var(--line); padding-top:12px; margin-top:16px">
+      <label class="check"><input type="checkbox" id="optExternal"> Show external links too</label>
+      <label class="check"><input type="checkbox" id="optSub"> Count subdomains as internal</label>
+    </div>
+  </div>
+
+  <div id="results" hidden>
+    <div class="verdict" id="verdict"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="section-head">
+      <h2>Every link on the page</h2>
+      <div class="actions">
+        <button class="ghost" id="exportCsv">Export CSV</button>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="filters">
+      <label class="hint" for="whereSel">Where on the page</label>
+      <select id="whereSel"></select>
+    </div>
+    <div class="tablewrap"><table id="table"></table></div>
+  </div>
+
+  <div class="panel google" style="margin-top:34px">
+    <h2>What this means for Google</h2>
+    <ul>
+      <li>Google can generally only follow a link that is an <code>&lt;a&gt;</code> element with an <code>href</code>. A <code>&lt;span onclick&gt;</code>, an <code>&lt;a&gt;</code> with no <code>href</code>, <code>href="javascript:..."</code> or <code>href="#"</code> won&rsquo;t reliably be followed (<a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener">Google: make your links crawlable</a>).</li>
+      <li>Links that JavaScript adds are fine for Google if they&rsquo;re real <code>&lt;a href&gt;</code> links. Google finds them when it renders the page, which can happen seconds or longer after the crawl, and Google itself notes that not all bots can run JavaScript (<a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" target="_blank" rel="noopener">Google: JavaScript SEO basics</a>).</li>
+      <li>So the links you rely on, navigation, breadcrumbs, related content and links in the body copy, are safest in the server HTML. Treat &ldquo;Only after JavaScript&rdquo; as a risk to review, and &ldquo;Not crawlable&rdquo; as something to fix.</li>
+      <li>Links that are in the raw HTML but gone after JavaScript can still be discovered from the first fetch, but Google indexes the rendered page, so check the removal is intended.</li>
+      <li>Same-page jumps (<code>#sizing</code>) are fine. They aren&rsquo;t separate pages, so they&rsquo;re listed but not counted as problems.</li>
+    </ul>
+    <div class="hint">To see the HTML Google rendered for one URL, use URL Inspection in Search Console and paste its HTML into the rendered box.</div>
+  </div>
+
+  <footer>
+    <span>Runs in your browser. Pasted HTML is read in this tab and never uploaded.</span>
+    <span>MLforSEO Academy</span>
+  </footer>
+</div>
+</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/lazarinastoy/mlforseo-code@main/academy-tools/dist/internal-link-checker.js" defer></script>
+<!-- /wp:html --></div></div>
+<!-- /wp:uagb/container -->

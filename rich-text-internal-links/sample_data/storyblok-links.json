@@ -1,0 +1,121 @@
+{
+  "links": {
+    "6f1a2c3d-0b9e-4f8a-9d7c-5e4b3a2f1c66": {
+      "id": 610000001,
+      "uuid": "6f1a2c3d-0b9e-4f8a-9d7c-5e4b3a2f1c66",
+      "slug": "glossary-term",
+      "path": null,
+      "real_path": "/glossary-term",
+      "name": "Glossary",
+      "published": true,
+      "parent_id": 0,
+      "is_folder": true,
+      "is_startpage": false,
+      "position": 0
+    },
+    "1f0c3a52-7b1e-4d8a-9a51-6c2f0e9b7a11": {
+      "id": 610000011,
+      "uuid": "1f0c3a52-7b1e-4d8a-9a51-6c2f0e9b7a11",
+      "slug": "glossary-term/k-means-clustering",
+      "path": null,
+      "real_path": "/glossary-term/k-means-clustering",
+      "name": "K-Means Clustering",
+      "published": true,
+      "parent_id": 610000001,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "2a7d9e40-3c5b-4f62-8e17-0b4d6a1c9f22": {
+      "id": 610000012,
+      "uuid": "2a7d9e40-3c5b-4f62-8e17-0b4d6a1c9f22",
+      "slug": "glossary-term/cosine-similarity",
+      "path": null,
+      "real_path": "/glossary-term/cosine-similarity",
+      "name": "Cosine Similarity",
+      "published": true,
+      "parent_id": 610000001,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "3c9b1f73-5e2a-4b80-a6d4-8f1e2c7b0d33": {
+      "id": 610000013,
+      "uuid": "3c9b1f73-5e2a-4b80-a6d4-8f1e2c7b0d33",
+      "slug": "glossary-term/hierarchical-clustering",
+      "path": null,
+      "real_path": "/glossary-term/hierarchical-clustering",
+      "name": "Hierarchical Clustering",
+      "published": false,
+      "parent_id": 610000001,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "4d2e8a91-6f3c-4c19-b7e5-1a9c3d5f2e44": {
+      "id": 610000021,
+      "uuid": "4d2e8a91-6f3c-4c19-b7e5-1a9c3d5f2e44",
+      "slug": "blog/keyword-clustering-serp-vs-semantic",
+      "path": null,
+      "real_path": "/blog/keyword-clustering-serp-vs-semantic",
+      "name": "Keyword clustering: SERP vs semantic",
+      "published": true,
+      "parent_id": 0,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "5e4f1b28-9a7d-4e36-8c02-3b6d9f1a4c55": {
+      "id": 610000101,
+      "uuid": "5e4f1b28-9a7d-4e36-8c02-3b6d9f1a4c55",
+      "slug": "blog/what-ml-clustering-is-and-where-it-fits-in-seo",
+      "path": null,
+      "real_path": "/blog/what-ml-clustering-is-and-where-it-fits-in-seo",
+      "name": "What machine learning clustering is",
+      "published": true,
+      "parent_id": 0,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "8b3c4d5e-1f2a-4b3c-9d4e-5f6a7b8c9d88": {
+      "id": 610000014,
+      "uuid": "8b3c4d5e-1f2a-4b3c-9d4e-5f6a7b8c9d88",
+      "slug": "glossary-term/dbscan",
+      "path": null,
+      "real_path": "/glossary-term/dbscan",
+      "name": "DBSCAN",
+      "published": true,
+      "parent_id": 610000001,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "9c4d5e6f-2a3b-4c5d-8e6f-7a8b9c0d1e99": {
+      "id": 610000015,
+      "uuid": "9c4d5e6f-2a3b-4c5d-8e6f-7a8b9c0d1e99",
+      "slug": "glossary-term/spectral-clustering",
+      "path": null,
+      "real_path": "/glossary-term/spectral-clustering",
+      "name": "Spectral Clustering",
+      "published": true,
+      "parent_id": 610000001,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    },
+    "0d5e6f7a-3b4c-4d5e-9f7a-8b9c0d1e2faa": {
+      "id": 610000022,
+      "uuid": "0d5e6f7a-3b4c-4d5e-9f7a-8b9c0d1e2faa",
+      "slug": "blog/topic-modeling-for-seo-with-bertopic",
+      "path": null,
+      "real_path": "/blog/topic-modeling-for-seo-with-bertopic",
+      "name": "Topic modelling for SEO with BERTopic",
+      "published": true,
+      "parent_id": 0,
+      "is_folder": false,
+      "is_startpage": false,
+      "position": 0
+    }
+  }
+}

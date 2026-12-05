@@ -1,0 +1,23 @@
+# The link-checking parts of a Hugo config. Merge these into your own hugo.toml.
+
+# ref / relref shortcodes that can't be resolved fail the build. ERROR is already Hugo's default;
+# it's written out so nobody switches it to WARNING without noticing.
+refLinksErrorLevel = "ERROR"
+
+# Use your own render hook (layouts/_markup/render-link.html) instead of Hugo's embedded one,
+# which doesn't report links it can't resolve.
+[markup.goldmark.renderHooks.link]
+  useEmbedded = "never"
+
+# Optional, and the reason many Hugo sites never orphan a post: native related content,
+# computed at build time. Render it with {{ range .Site.RegularPages.Related . | first 3 }}.
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 50

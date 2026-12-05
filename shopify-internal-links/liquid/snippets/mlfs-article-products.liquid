@@ -1,0 +1,38 @@
+{%- comment -%}
+  MLforSEO: "Shop the products in this post", from a product-reference list metafield on blog articles.
+  Gives every buying guide a server-rendered link to the products it talks about.
+
+  Needs an article (blog post) metafield definition (Settings > Metafields and metaobjects > Blog posts):
+    namespace and key: custom.featured_products    type: Product, "List of products"
+
+  Usage, on the article template:
+    {% render 'mlfs-article-products', article: article %}
+    {% render 'mlfs-article-products', article: article, limit: 6, heading: 'Shop this guide' %}
+
+  Parameters
+    article   required, the current article
+    limit     how many links to show (default 4)
+    heading   default "Shop the products in this post"
+
+  Prints nothing if the metafield is empty, so posts without products look exactly as before.
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 4
+  assign title = heading | default: 'Shop the products in this post'
+  assign refs = article.metafields.custom.featured_products.value
+  assign shown = 0
+-%}
+{%- capture items -%}
+  {%- for item in refs -%}
+    {%- if item == blank -%}{%- continue -%}{%- endif -%}
+    {%- if shown >= max -%}{%- break -%}{%- endif -%}
+    <li class="mlfs-links__item"><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<nav class="mlfs-links mlfs-article-products" aria-label="{{ title | escape }}">
+  <h2 class="mlfs-links__heading">{{ title | escape }}</h2>
+  <ul class="mlfs-links__list">{{ items }}</ul>
+</nav>
+{%- endif -%}

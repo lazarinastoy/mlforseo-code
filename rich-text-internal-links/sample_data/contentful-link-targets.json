@@ -1,0 +1,122 @@
+{
+  "sys": {
+    "type": "Array"
+  },
+  "total": 7,
+  "skip": 0,
+  "limit": 1000,
+  "items": [
+    {
+      "sys": {
+        "id": "4kMeansTerm",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "glossaryTerm"
+          }
+        }
+      },
+      "fields": {
+        "slug": "k-means-clustering"
+      }
+    },
+    {
+      "sys": {
+        "id": "2cosineTerm",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "glossaryTerm"
+          }
+        }
+      },
+      "fields": {
+        "slug": "cosine-similarity"
+      }
+    },
+    {
+      "sys": {
+        "id": "6dbscanTerm",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "glossaryTerm"
+          }
+        }
+      },
+      "fields": {
+        "slug": "dbscan"
+      }
+    },
+    {
+      "sys": {
+        "id": "3spectralTerm",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "glossaryTerm"
+          }
+        }
+      },
+      "fields": {
+        "slug": "spectral-clustering"
+      }
+    },
+    {
+      "sys": {
+        "id": "9serpVsSemantic",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "blogPost"
+          }
+        }
+      },
+      "fields": {
+        "slug": "keyword-clustering-serp-vs-semantic"
+      }
+    },
+    {
+      "sys": {
+        "id": "1mlClusteringPost",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "blogPost"
+          }
+        }
+      },
+      "fields": {
+        "slug": "what-ml-clustering-is-and-where-it-fits-in-seo"
+      }
+    },
+    {
+      "sys": {
+        "id": "8bertopicPost",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "blogPost"
+          }
+        }
+      },
+      "fields": {
+        "slug": "topic-modeling-for-seo-with-bertopic"
+      }
+    }
+  ]
+}

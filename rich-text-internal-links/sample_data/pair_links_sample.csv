@@ -1,0 +1,7 @@
+batch_id,generated_at,status,source_url,target_url,anchor,priority_score,rationale,similarity,qa_flags
+hl-2026-12-05,2026-12-05,approved,https://www.example.com/blog/what-ml-clustering-is-and-where-it-fits-in-seo/,https://www.example.com/glossary-term/dbscan/,DBSCAN,0.86,defines the term on first use,0.81,
+hl-2026-12-05,2026-12-05,approved,https://www.example.com/blog/what-ml-clustering-is-and-where-it-fits-in-seo/,https://www.example.com/glossary-term/spectral-clustering/,spectral clustering,0.84,defines the term on first use,0.79,
+hl-2026-12-05,2026-12-05,approved,https://www.example.com/blog/what-ml-clustering-is-and-where-it-fits-in-seo/,https://www.example.com/blog/topic-modeling-for-seo-with-bertopic/,Where clustering fits,0.71,sibling guide,0.74,
+hl-2026-12-05,2026-12-05,approved,https://www.example.com/blog/what-ml-clustering-is-and-where-it-fits-in-seo/,https://www.example.com/glossary-term/k-means-clustering/,K-means,0.90,defines the term,0.88,
+hl-2026-12-05,2026-12-05,proposed,https://www.example.com/blog/what-ml-clustering-is-and-where-it-fits-in-seo/,https://www.example.com/glossary-term/cosine-similarity/,Manhattan distance,0.52,weak match,0.55,anchor-mismatch
+hl-2026-12-05,2026-12-05,approved,https://www.example.com/blog/what-ml-clustering-is-and-where-it-fits-in-seo/,https://www.example.com/glossary-term/silhouette-score/,silhouette score,0.77,defines the term,0.70,

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Where internal links live on Shopify: a 10-location checklist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
+@page{size:A4;margin:11mm 12mm 11mm}
+*{box-sizing:border-box}
+body{font-family:Inter,sans-serif;color:#1A0B32;font-size:9.6pt;line-height:1.4;margin:0}
+.top{background:#1A0B32;color:#F6EAFE;border-radius:14px;padding:16px 22px 15px;margin-bottom:10px;position:relative}
+.top:after{content:"✦";position:absolute;right:22px;top:12px;color:#FFDE59;font-size:15pt}
+.eyebrow{font-size:7.8pt;letter-spacing:.16em;text-transform:uppercase;color:#C5A4FE;font-weight:700}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21pt;line-height:1.08;margin:5px 0 6px;letter-spacing:-.01em}
+h1 span{color:#C5A4FE}
+.top p{margin:0;color:#D9C9E6;font-size:9.6pt;max-width:150mm}
+.legend{display:flex;gap:8px;margin:0 0 9px}
+.legend div{flex:1;border:1px solid #ECDDF7;border-radius:10px;padding:7px 10px;font-size:8.4pt;color:#3B2A55}
+.pill{display:inline-block;font-weight:700;font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.yes{background:#8448EF;color:#fff}
+.check{background:#FFDE59;color:#1A0B32}
+.no{background:#C8344B;color:#fff}
+.row{display:grid;grid-template-columns:24px 58mm 1fr;gap:10px;border:1px solid #ECDDF7;border-radius:12px;padding:8px 12px 8px 10px;margin:0 0 6px;break-inside:avoid}
+.row.alert{border-color:#C8344B;background:#FFF5F6}
+.n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:#8448EF;font-size:15pt;line-height:1}
+.loc b{display:block;font-size:10.4pt;font-weight:700;margin-bottom:2px}
+.loc .where{color:#6E5B86;font-size:8.2pt;margin:2px 0 5px}
+.checks{margin:0;padding:0;list-style:none}
+.checks li{position:relative;padding-left:19px;margin:0 0 3px;font-size:9pt}
+.checks li:before{content:"";position:absolute;left:0;top:2px;width:10px;height:10px;border:1.5px solid #8448EF;border-radius:2px}
+.why{color:#3B2A55;font-size:8.6pt;margin:0 0 4px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:8.1pt;background:#F4F0FD;border-radius:4px;padding:0 3px}
+.apps{background:#F4F0FD;border-radius:12px;padding:10px 14px;margin:8px 0 6px;break-inside:avoid}
+.apps h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:12.5pt;margin:0 0 6px}
+.apps table{width:100%;border-collapse:collapse;font-size:8.6pt}
+.apps th{background:#8448EF;color:#fff;text-align:left;padding:5px 8px;font-weight:600}
+.apps td{padding:5px 8px;border-bottom:1px solid #E6DAF8;vertical-align:top;background:#fff}
+.how{border:2px solid #1A0B32;border-radius:12px;padding:9px 14px;margin:8px 0 6px;break-inside:avoid}
+.how b{color:#5E33A8}
+.foot{margin-top:6px;font-size:7.6pt;color:#6E5B86;display:flex;justify-content:space-between;gap:12px}
+.pb{break-before:page}
+.notes{margin:10px 0 4px;font-size:9.6pt}.notes .line{border-bottom:1px solid #D9C9E6;height:22px}
+</style></head><body>
+
+<div class="top">
+  <div class="eyebrow">Free checklist · MLforSEO</div>
+  <h1>Where internal links live <span>on Shopify</span></h1>
+  <p>Ten places a store's links come from, whether a crawler that doesn't run JavaScript gets them, and what to check in each. Work through it with your store open in another tab, and tick as you go.</p>
+</div>
+
+<div class="legend">
+  <div><span class="pill yes">In the source</span><br>The server sends the link in the page's HTML. Every crawler can follow it.</div>
+  <div><span class="pill check">Check</span><br>Depends on your theme or app. Open the page source and look for the link.</div>
+  <div><span class="pill no">Not in the source</span><br>Added later by JavaScript. Crawlers that don't run it never see the link.</div>
+</div>
+
+<div class="row"><div class="n">1</div>
+  <div class="loc"><b>Main menu</b><div class="where">Online Store › Navigation › Main menu</div><span class="pill yes">In the source</span></div>
+  <ul class="checks"><li>Two or three levels deep at most. A mega menu that links every collection from every page dilutes the links that matter.</li><li>Every main collection and the blog are reachable from it.</li><li>No menu item points at an empty collection or a URL that redirects.</li></ul></div>
+
+<div class="row"><div class="n">2</div>
+  <div class="loc"><b>Footer menu</b><div class="where">Online Store › Navigation › Footer menu</div><span class="pill yes">In the source</span></div>
+  <ul class="checks"><li>Links to buying guides and key collections, as well as policies and contact.</li><li>It doesn't repeat the whole main menu.</li></ul></div>
+
+<div class="row"><div class="n">3</div>
+  <div class="loc"><b>Breadcrumbs</b><div class="where">Theme code or a theme section</div><span class="pill check">Check</span></div>
+  <div><p class="why">Not every theme ships with breadcrumbs, and Shopify collections have no built-in parent, so a trail beyond "Home › Collection" needs data you store yourself.</p>
+  <ul class="checks"><li>Present on product and collection templates.</li><li>The product's trail links a real collection, not <code>/collections/all</code>.</li></ul></div></div>
+
+<div class="row"><div class="n">4</div>
+  <div class="loc"><b>Rich text bodies</b><div class="where">Product descriptions, pages and blog posts: the editor's Insert link button</div><span class="pill yes">In the source</span></div>
+  <ul class="checks"><li>Links use short paths (<code>/collections/teaware</code>), which Shopify recommends so shoppers stay in their market.</li><li>Product descriptions link their main collection or buying guide where it helps the reader.</li><li>No links to old handles: check after renaming a product or collection.</li></ul></div>
+
+<div class="row"><div class="n">5</div>
+  <div class="loc"><b>Collection pages</b><div class="where">Products › Collections: the description, plus the theme's product grid</div><span class="pill yes">In the source</span> <span class="pill check">Check</span></div>
+  <ul class="checks"><li>The description links sub-collections and buying guides, and your theme actually displays it.</li><li>The product grid paginates with numbered links. Infinite scroll or "load more" can leave page 2 onwards without a link.</li></ul></div>
+
+<div class="row"><div class="n">6</div>
+  <div class="loc"><b>Theme sections and blocks</b><div class="where">Theme editor: featured collection, collection list, Custom Liquid and similar</div><span class="pill yes">In the source</span></div>
+  <ul class="checks"><li>Every product template links back to a collection ("more from this collection").</li><li>Article templates link the products a post talks about.</li><li>No section that loads its products only after scrolling.</li></ul></div>
+
+<div class="row"><div class="n">7</div>
+  <div class="loc"><b>Metafields and metaobjects</b><div class="where">Settings › Metafields and metaobjects, rendered by your theme's Liquid</div><span class="pill yes">In the source</span></div>
+  <ul class="checks"><li>Product- and collection-reference metafields ("related products", "related collections") are output as <code>&lt;a href&gt;</code> links.</li><li>An empty metafield prints nothing: no empty heading.</li></ul></div>
+
+<div class="row alert"><div class="n">8</div>
+  <div class="loc"><b>Product recommendations</b><div class="where">Related and complementary products: the theme's recommendations section, Search &amp; Discovery</div><span class="pill no">Not in the source</span></div>
+  <div><p class="why">The section is filled in by JavaScript from <code>/recommendations/products</code>, a path the default Shopify robots.txt disallows, so Google doesn't fetch it.</p>
+  <ul class="checks"><li>Keep recommendations for shoppers.</li><li>Add a server-rendered related block (location 7) for crawlers.</li></ul></div></div>
+
+<div class="row"><div class="n">9</div>
+  <div class="loc"><b>Vendor and type links</b><div class="where">Theme code: <code>link_to_vendor</code>, <code>link_to_type</code></div><span class="pill check">Check</span></div>
+  <div><p class="why">These links are in the source, but they point at automatic <code>/collections/vendors?q=</code> and <code>/collections/types?q=</code> pages, which can't hold a description or sit in your category tree.</p>
+  <ul class="checks"><li>Create real brand and category collections.</li><li>Point the vendor and type links at them instead.</li></ul></div></div>
+
+<div class="row"><div class="n">10</div>
+  <div class="loc"><b>The blog</b><div class="where">Online Store › Blog posts, and the blog and article templates</div><span class="pill yes">In the source</span></div>
+  <ul class="checks"><li>Each guide links to the collections and products it discusses.</li><li>Older posts link to newer ones on the same topic.</li><li>The tag pages you rely on are linked. Combined tags (<code>+</code>) are blocked in the default robots.txt.</li></ul></div>
+
+<div class="apps">
+  <h2>Links added by apps: ask where the link ends up</h2>
+  <table>
+    <tr><th>How the app adds the link</th><th>Crawlers see it?</th><th>If you uninstall</th></tr>
+    <tr><td><b>Saves it into the body</b> (writes to the description or article)</td><td><span class="pill yes">In the source</span></td><td>The links stay. Ask how the app undoes them.</td></tr>
+    <tr><td><b>App block</b> placed in a theme section, rendered with Liquid</td><td><span class="pill yes">In the source</span></td><td>The block and its links go.</td></tr>
+    <tr><td><b>App embed or script</b> that changes the page in the browser</td><td><span class="pill check">Check</span></td><td>The links go.</td></tr>
+  </table>
+</div>
+
+<div class="how"><b>The one test for every location.</b> Open the page, choose View page source (not Inspect, which shows the page after JavaScript ran), and search for the target's URL. Found it? Crawlers get it. Not there? Crawlers that don't run JavaScript don't. To check a whole store, run a crawler with JavaScript rendering off, then on, and compare the inlinks.</div>
+
+<div class="notes"><b>My store's three biggest gaps</b><div class="line"></div><div class="line"></div><div class="line"></div></div>
+
+<div class="foot"><span>Sources: Shopify Help Center and shopify.dev (robots.txt, recommendations, Liquid filters), Google Search Central (crawlable links). Checked 5 December 2026.</span><span>Lazarina Stoy · MLforSEO · mlforseo.com</span></div>
+</body></html>

@@ -1,0 +1,56 @@
+{%- comment -%}
+  MLforSEO: link the product's vendor (brand) and type to real collections, instead of Shopify's
+  automatic /collections/vendors?q=<vendor> and /collections/types?q=<type> pages.
+
+  Why: the ?q= pages (what the link_to_vendor, link_to_type, url_for_vendor and url_for_type filters
+  produce) can't hold a description, a custom title or a place in your category tree. A real collection can.
+
+  How it finds the collection: the vendor or type, handleized ("TP-LINK" becomes "tp-link"),
+  with an optional prefix. So "Hilltop Estates" looks for /collections/hilltop-estates,
+  or /collections/brand-hilltop-estates with vendor_prefix: 'brand-'.
+  If there is no such collection, or it is empty, the name is printed as plain text: no link at all
+  is better than a link to a thin ?q= page.
+
+  Usage: replace the theme's vendor / type output on the product template with
+    {% render 'mlfs-vendor-type-links', product: product %}
+    {% render 'mlfs-vendor-type-links', product: product, vendor_prefix: 'brand-', show_type: false %}
+
+  Parameters
+    product        required, the current product
+    vendor_prefix  text in front of the vendor handle (default none)
+    type_prefix    text in front of the type handle (default none)
+    show_vendor    false to hide the vendor line (default true)
+    show_type      false to hide the type line (default true)
+    vendor_label   default "Brand"
+    type_label     default "Category"
+{%- endcomment -%}
+{%- liquid
+  assign v_label = vendor_label | default: 'Brand'
+  assign t_label = type_label | default: 'Category'
+  assign v_handle = product.vendor | handleize
+  assign v_handle = vendor_prefix | default: '' | append: v_handle
+  assign t_handle = product.type | handleize
+  assign t_handle = type_prefix | default: '' | append: t_handle
+  assign v_collection = collections[v_handle]
+  assign t_collection = collections[t_handle]
+-%}
+<p class="mlfs-vendor-type">
+  {%- if show_vendor != false and product.vendor != blank -%}
+    <span class="mlfs-vendor-type__item">{{ v_label | escape }}:
+    {% if v_collection.id and v_collection.all_products_count > 0 -%}
+      <a href="{{ v_collection.url }}">{{ product.vendor | escape }}</a>
+    {%- else -%}
+      {{ product.vendor | escape }}
+    {%- endif -%}
+    </span>
+  {%- endif -%}
+  {%- if show_type != false and product.type != blank -%}
+    <span class="mlfs-vendor-type__item">{{ t_label | escape }}:
+    {% if t_collection.id and t_collection.all_products_count > 0 -%}
+      <a href="{{ t_collection.url }}">{{ product.type | escape }}</a>
+    {%- else -%}
+      {{ product.type | escape }}
+    {%- endif -%}
+    </span>
+  {%- endif -%}
+</p>

@@ -1,0 +1,45 @@
+{
+  "article": {
+    "id": 901,
+    "handle": "how-to-brew-sencha",
+    "title": "How to brew sencha",
+    "url": "/blogs/journal/how-to-brew-sencha",
+    "metafields": {
+      "custom": {
+        "featured_products": {
+          "type": "list.product_reference",
+          "list?": true,
+          "value": [
+            {
+              "id": 101,
+              "handle": "first-flush-sencha",
+              "title": "First Flush Sencha",
+              "url": "/products/first-flush-sencha",
+              "available": true,
+              "vendor": "Hilltop Estates",
+              "type": "Green tea"
+            },
+            {
+              "id": 201,
+              "handle": "tokoname-kyusu-teapot",
+              "title": "Tokoname Kyusu Teapot",
+              "url": "/products/tokoname-kyusu-teapot",
+              "available": true,
+              "vendor": "Tokoname Studio",
+              "type": "Teaware"
+            },
+            {
+              "id": 106,
+              "handle": "autumn-bancha",
+              "title": "Autumn Bancha",
+              "url": "/products/autumn-bancha",
+              "available": true,
+              "vendor": "Hilltop Estates",
+              "type": "Green tea"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
