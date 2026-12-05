@@ -3,7 +3,7 @@
   "title": "AI Blog-to-Social Post Transformer",
   "short": "Turn a blog post into three LinkedIn posts and five tweets, or a CSV of articles into one LinkedIn post and one tweet per row.",
   "course": "introduction-to-machine-learning-for-seo",
-  "lesson": "",
+  "lesson": "Introduction to Content Transformation, Practical: Transform blog posts to social posts with OpenAI's GPT",
   "needs": "Your OpenAI API key",
   "cost": "Paid per use on your own OpenAI account. Roughly 5 cents per article with chat-latest, or about $1 for a CSV of 50 full-length articles. With gpt-6-luna it is well under 1 cent per article.",
   "inputs": "Pasted article text, or a CSV with a Content column (URL and Title columns are used when present)",

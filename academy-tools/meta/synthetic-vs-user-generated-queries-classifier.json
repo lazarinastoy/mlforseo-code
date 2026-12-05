@@ -3,7 +3,7 @@
   "title": "Synthetic vs User-generated Queries Classifier",
   "short": "Sort a keyword list into the queries people type and the ones AI search generates with the four methods from the course notebooks, test them against your own labels, and find the templates and fan-out batches that give generated queries away.",
   "course": "semantic-ml-enabled-keyword-research",
-  "lesson": "",
+  "lesson": "Queries in the AI Era (Bonus Module), Practical: How to distinguish between synthetic vs user-initiated queries in the AI era",
   "needs": "Nothing: it runs in your browser. The optional embeddings method downloads the all-MiniLM-L6-v2 model once (about 23 MB, plus about 4 MB for the runtime), and only when you switch it on.",
   "cost": "Free",
   "inputs": "One query, a pasted list, or a CSV or TSV export with a keyword or query column (up to 20,000 rows). Add a label column such as User / Synthetic to evaluate the methods and train your own model.",

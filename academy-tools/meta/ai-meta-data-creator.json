@@ -3,7 +3,7 @@
   "title": "AI Meta Data Creator",
   "short": "Turn an article, or a CSV of pages, into three title tags, three meta descriptions and an H2/H3 outline each, with character counts so you can see what fits.",
   "course": "introduction-to-machine-learning-for-seo",
-  "lesson": "",
+  "lesson": "Introduction to Content Transformation, Practical: Rewrite titles and meta descriptions",
   "needs": "Your OpenAI API key",
   "cost": "Paid OpenAI usage on your own key: well under a cent per article on GPT-6 Luna, roughly 3 to 6 cents on GPT-5.6 Sol",
   "inputs": "Pasted article text and a target keyword, or a CSV with URL, Title and Content columns",

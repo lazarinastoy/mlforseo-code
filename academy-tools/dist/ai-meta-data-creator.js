@@ -8,14 +8,13 @@ const CSV_COLS = ["URL","Original_Title","Content","Title_Option_1","Title_Optio
   "Heading_Suggestions","Meta_Description_1","Meta_Description_2","Meta_Description_3"];
 
 // chatgpt-4o-latest was retired on 17 Feb 2026 (its successor gpt-5.1-chat-latest on
-// 23 Jul 2026); OpenAI's replacement is gpt-5.6-sol. gpt-4o shuts down on 14 Jan 2027,
-// replacement gpt-6-luna. The two newer models are reasoning models: they take
+// 23 Jul 2026); OpenAI's replacement is gpt-5.6-sol. gpt-4o shuts down on 14 Jan 2027
+// and was removed here; its replacement is gpt-6-luna. The two newer models are reasoning models: they take
 // reasoning_effort, count reasoning against max_completion_tokens, and reject
 // temperature/top_p unless effort is "none".
 const MODELS = {
   "gpt-5.6-sol": {reasoning:true},
-  "gpt-6-luna":  {reasoning:true},
-  "gpt-4o":      {reasoning:false}
+  "gpt-6-luna":  {reasoning:true}
 };
 
 let mode = "article", busy = false, abort = false;
