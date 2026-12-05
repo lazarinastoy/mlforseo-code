@@ -1,0 +1,26 @@
+[
+  {
+    "id": "machine-learning-implementation-guides-ai-search-optimisation-blog-site-architecture-ai-search",
+    "keywords": [
+      "AI search"
+    ],
+    "url": "https://www.mlforseo.com/machine-learning-implementation-guides/ai-search-optimisation/blog-site-architecture-ai-search/",
+    "type": "internal",
+    "case_sensitive": false,
+    "max": 1,
+    "enabled": true,
+    "note": "From the link menu: 2 source pages, batch lab38-2026-11-13, lab38-2026-11-20."
+  },
+  {
+    "id": "knowledge-graph-strategy-how-entity-blueprints-turn-brand-knowledge-into-search-signals",
+    "keywords": [
+      "Entity SEO and Knowledge"
+    ],
+    "url": "https://www.mlforseo.com/knowledge-graph-strategy/how-entity-blueprints-turn-brand-knowledge-into-search-signals/",
+    "type": "internal",
+    "case_sensitive": false,
+    "max": 1,
+    "enabled": false,
+    "note": "From the link menu: 2 source pages, batch lab38-2026-11-13, lab38-2026-11-20. Disabled: 'Entity SEO and Knowledge' also points to /machine-learning-implementation-guides/ai-search-optimisation/5-steps-to-identify-and-fix-entity-recognition-gaps-that-block-llm-visibility/. Pick one target, then enable."
+  }
+]

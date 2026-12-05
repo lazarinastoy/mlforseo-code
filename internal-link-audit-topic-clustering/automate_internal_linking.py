@@ -12,8 +12,11 @@ Subcommands (run `python automate_internal_linking.py <command> -h` for options)
             query, linked from other pages that already use that query's words.
   linkcheck Broken, redirected and non-canonical internal links, with the URL to point to instead.
   related   Embedding-based "related posts" lists for a widget or static block (plus the vectors).
-  apply     Insert APPROVED suggestions (or href fixes from linkcheck) into WordPress posts
-            (dry run by default).
+  apply     Insert APPROVED suggestions (or href fixes from linkcheck) into WordPress posts,
+            pages or custom post types (dry run by default). Reads the `suggest` CSV (approve
+            column) or a Lab 3.8 link menu (status column). With --write it backs up each post's
+            content first, logs post id + revision id, and marks menu rows applied with a date.
+  rollback  Put back the content `apply --write` backed up (dry run by default).
   measure   Before/after impact of the links you added, against a control group of pages
             you didn't touch (difference in differences on a Search Console export).
 
@@ -21,16 +24,18 @@ Input: either the public WordPress REST API of a site (`--site https://example.c
 in-content links only) or Screaming Frog exports (`--sf-pages`, `--sf-inlinks`).
 
 Nothing is ever published without a human: `suggest` writes a CSV with an empty `approve`
-column, and `apply` only touches rows you marked yes, only with `--write`.
+column, and `apply` only touches rows you marked yes (or status "approved"), only with `--write`.
 """
 from __future__ import annotations
 
 import argparse
 import difflib
+import glob
 import html as htmllib
 import json
 import os
 import re
+import shutil
 import sys
 import time
 from urllib.parse import urlparse, urlunparse
@@ -796,50 +801,245 @@ def replace_href(html: str, old: str, new: str):
     return out, n > 0
 
 
-def cmd_apply(args):
-    df = pd.read_csv(args.suggestions).fillna("")
-    df = df[df["approve"].astype(str).str.strip().str.lower().isin(["y", "yes", "1", "true", "x"])]
-    if df.empty:
-        print("No approved rows. Put 'yes' in the approve column for the links you want.")
-        return
+APPROVE_YES = {"y", "yes", "1", "true", "x"}
+DEFAULT_REST_BASES = ["posts", "pages"]
+
+
+def approved_mask(df: pd.DataFrame) -> pd.Series:
+    """A row is approved if `status` says approved (the Lab 3.8 link menu) OR the legacy
+    `approve` column says yes / y / 1 / true / x (the CSV `suggest` writes)."""
+    m = pd.Series(False, index=df.index)
+    if "status" in df.columns:
+        m |= df["status"].astype(str).str.strip().str.lower().eq("approved")
+    if "approve" in df.columns:
+        m |= df["approve"].astype(str).str.strip().str.lower().isin(APPROVE_YES)
+    return m
+
+
+def rest_bases(types: str | None):
+    """posts, then pages, then any custom REST bases from --types (e.g. ai_glossary,ml_resource)."""
+    out = list(DEFAULT_REST_BASES)
+    for t in (types or "").split(","):
+        t = t.strip().strip("/")
+        if t and t not in out:
+            out.append(t)
+    return out
+
+
+def find_post(site, slug, auth, bases, source_url=""):
+    """Look the slug up in each post type in turn. Returns (rest_base, post) or (None, None).
+    If a type has several posts with that slug (child pages), the one whose link matches wins."""
+    want = normalise_url(source_url) if source_url else ""
+    for base in bases:
+        r = requests.get(f"{site}/wp-json/wp/v2/{base}", params={"slug": slug, "context": "edit", "status": "any"},
+                         auth=auth, headers=UA, timeout=60)
+        if r.status_code == 404:                              # no such REST route on this site
+            print(f"  note: /wp/v2/{base} does not exist on this site, skipped")
+            continue
+        r.raise_for_status()
+        items = r.json() or []
+        if items:
+            match = next((p for p in items if want and normalise_url(p.get("link", "")) == want), items[0])
+            return base, match
+    return None, None
+
+
+def latest_revision_id(site, base, post_id, response_json, auth):
+    """The revision WordPress made for this save, if the post type keeps revisions. Empty if not."""
+    try:
+        pv = (response_json.get("_links") or {}).get("predecessor-version") or []
+        if pv and pv[0].get("id"):
+            return pv[0]["id"]
+    except AttributeError:
+        pass
+    try:
+        r = requests.get(f"{site}/wp-json/wp/v2/{base}/{post_id}/revisions", params={"per_page": 1},
+                         auth=auth, headers=UA, timeout=60)
+        if r.status_code == 200:
+            items = r.json() or []
+            if items and isinstance(items, list):
+                return items[0].get("id", "")
+    except (requests.RequestException, ValueError):
+        pass
+    return ""
+
+
+def utc_now():
+    return pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def save_backup(backup_dir, site, base, post, source_url, run_at, sub=""):
+    """One JSON per post with everything needed to put the content back exactly as it was."""
+    folder = os.path.join(backup_dir, sub) if sub else backup_dir
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"{base}-{post['id']}-{run_at.replace('-', '').replace(':', '')}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({
+            "site": site, "post_id": post["id"], "type": post.get("type", ""), "rest_base": base,
+            "url": post.get("link", "") or source_url, "source_url": source_url,
+            "modified": post.get("modified_gmt") or post.get("modified", ""),
+            "content_raw": post["content"]["raw"], "run_at": run_at,
+        }, f, indent=2, ensure_ascii=False)
+    return path
+
+
+def print_diff(label, before, after):
+    diff = difflib.unified_diff(before.splitlines(), after.splitlines(), lineterm="", n=0)
+    print(f"\n=== {label} ===\n" + "\n".join(list(diff)[2:]))
+
+
+def wp_auth():
     user, pwd = os.environ.get("WP_USER"), os.environ.get("WP_APP_PASSWORD")
     if not (user and pwd):
         sys.exit("Set WP_USER and WP_APP_PASSWORD (a WordPress application password) to read raw post content.")
+    return (user, pwd)
+
+
+def cmd_apply(args):
+    menu = pd.read_csv(args.suggestions, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    is_menu = "status" in menu.columns                       # the Lab 3.8 link menu format
+    df = menu[approved_mask(menu)]
+    if df.empty:
+        print("No approved rows. Set status to 'approved' (link menu) or put 'yes' in the approve column.")
+        return
+    auth = wp_auth()
     site = args.site.rstrip("/")
-    auth = (user, pwd)
-    log = []
-    for src, group in df.groupby("source_url"):
-        slug = urlparse(src).path.rstrip("/").rsplit("/", 1)[-1]
-        r = requests.get(f"{site}/wp-json/wp/v2/posts", params={"slug": slug, "context": "edit", "status": "any"},
+    bases = rest_bases(args.types)
+    run_at = utc_now()
+    log, applied_rows = [], []
+    try:
+        for src, group in df.groupby("source_url", sort=False):
+            slug = urlparse(src).path.rstrip("/").rsplit("/", 1)[-1]
+            base, post = find_post(site, slug, auth, bases, src) if slug else (None, None)
+            if post is None:
+                log.append({"source_url": src, "result": f"not found in {', '.join(bases)}"})
+                continue
+            meta = {"post_id": post["id"], "type": post.get("type", base), "rest_base": base}
+            before = after = post["content"]["raw"]
+            entries = []                                      # (menu row index, log entry, inserted?)
+            for idx, row in group.iterrows():
+                if row.get("fix_href"):                       # a row from `linkcheck`: swap the href, keep the anchor
+                    after, ok = replace_href(after, row["old_href"], row["fix_href"])
+                    entries.append((idx, {"source_url": src, "target_url": row["fix_href"], "anchor": row.get("anchor", ""),
+                                          "result": "href updated" if ok else "skipped (old href not found)"}, ok))
+                    continue
+                if not row.get("target_url"):
+                    continue
+                after, ok = insert_link(after, row["anchor"], row["target_url"])
+                entries.append((idx, {"source_url": src, "target_url": row["target_url"], "anchor": row["anchor"],
+                                      "result": "inserted" if ok else "skipped (anchor not found as plain text, or already linked)"}, ok))
+            written = {}
+            if after != before:
+                print_diff(f"{src} ({meta['type']} {post['id']})", before, after)
+                if args.write:
+                    backup = save_backup(args.backup_dir, site, base, post, src, run_at)
+                    try:
+                        u = requests.post(f"{site}/wp-json/wp/v2/{base}/{post['id']}", json={"content": after},
+                                          auth=auth, headers=UA, timeout=60)
+                        u.raise_for_status()
+                    except requests.RequestException as e:
+                        print(f"Could not save {meta['type']} {post['id']}: {e}. Nothing changed for this post.")
+                        for _, entry, _ok in entries:
+                            entry["result"] = f"write failed ({type(e).__name__})" if _ok else entry["result"]
+                        written = {"backup_file": backup}
+                    else:
+                        try:
+                            saved = u.json()
+                        except ValueError:
+                            saved = {}
+                        rev = latest_revision_id(site, base, post["id"], saved if isinstance(saved, dict) else {}, auth)
+                        with open(backup, encoding="utf-8") as f:   # remember the state we left it in, for rollback
+                            b = json.load(f)
+                        b["modified_after_apply"] = (saved or {}).get("modified_gmt") or (saved or {}).get("modified", "")
+                        b["revision_id"] = rev
+                        with open(backup, "w", encoding="utf-8") as f:
+                            json.dump(b, f, indent=2, ensure_ascii=False)
+                        written = {"revision_id": rev, "backup_file": backup}
+                        applied_rows += [idx for idx, _e, ok in entries if ok]
+                        print(f"Saved {meta['type']} {post['id']}" + (f" (revision {rev})" if rev else "")
+                              + f". Backup: {backup}")
+                else:
+                    for _, entry, ok in entries:
+                        if ok:
+                            entry["result"] = "would insert (dry run)" if entry["result"] == "inserted" else "would update href (dry run)"
+            for _, entry, _ok in entries:
+                log.append({**entry, **meta, **written})
+    finally:
+        for entry in log:
+            entry.setdefault("run_at", run_at)
+            entry.setdefault("mode", "write" if args.write else "dry run")
+        if log:
+            new = pd.DataFrame(log, dtype=object)              # object: post ids stay 11, not 11.0
+            if os.path.exists(args.log):                       # append: a later dry run never wipes the record
+                new = pd.concat([pd.read_csv(args.log, dtype=str, keep_default_na=False), new], ignore_index=True)
+            new.to_csv(args.log, index=False)
+        if args.write and is_menu and applied_rows:
+            shutil.copy2(args.suggestions, args.suggestions + ".bak")
+            if "applied_at" not in menu.columns:
+                menu["applied_at"] = ""
+            today = pd.Timestamp.now(tz="UTC").date().isoformat()
+            menu.loc[applied_rows, "status"] = "applied"
+            menu.loc[applied_rows, "applied_at"] = today
+            menu.to_csv(args.suggestions, index=False)
+            print(f"Marked {len(applied_rows)} menu rows applied ({today}) in {args.suggestions} "
+                  f"(previous copy: {args.suggestions}.bak)")
+    print(f"\n{'Wrote changes' if args.write else 'Dry run only, nothing saved'}. Log: {args.log}")
+
+
+def cmd_rollback(args):
+    """Put back the content saved by `apply --write`. Dry run unless --write."""
+    files = sorted(glob.glob(os.path.join(args.backup_dir, "*.json")))
+    if not files:
+        sys.exit(f"No backups in {args.backup_dir}/")
+    want_ids = {s.strip() for s in (args.posts or "").split(",") if s.strip()}
+    site = args.site.rstrip("/")
+    latest = {}
+    for path in files:
+        with open(path, encoding="utf-8") as f:
+            b = json.load(f)
+        if normalise_url(b.get("site", "")) != normalise_url(site):
+            continue                                          # never restore one site's content into another
+        if want_ids and str(b["post_id"]) not in want_ids:
+            continue
+        if args.run and not b.get("run_at", "").startswith(args.run):
+            continue
+        key = (b["rest_base"], b["post_id"])
+        if key not in latest or b["run_at"] > latest[key][1]["run_at"]:   # most recent run per post
+            latest[key] = (path, b)
+    if not latest:
+        sys.exit("No backups match that site / those post ids / that run.")
+    auth = wp_auth()
+    run_at = utc_now()
+    restored = 0
+    for (base, pid), (path, b) in sorted(latest.items()):
+        r = requests.get(f"{site}/wp-json/wp/v2/{base}/{pid}", params={"context": "edit"},
                          auth=auth, headers=UA, timeout=60)
+        if r.status_code == 404:
+            print(f"{base} {pid}: not found any more, skipped ({path})")
+            continue
         r.raise_for_status()
-        if not r.json():
-            log.append({"source_url": src, "result": "post not found"})
+        cur = r.json()
+        current = cur["content"]["raw"]
+        if current == b["content_raw"]:
+            print(f"{base} {pid}: already matches the backup, nothing to do")
             continue
-        post = r.json()[0]
-        before = after = post["content"]["raw"]
-        for _, row in group.iterrows():
-            if row.get("fix_href"):                       # a row from `linkcheck`: swap the href, keep the anchor
-                after, ok = replace_href(after, row["old_href"], row["fix_href"])
-                log.append({"source_url": src, "target_url": row["fix_href"], "anchor": row["anchor"],
-                            "result": "href updated" if ok else "skipped (old href not found)"})
-                continue
-            if "target_url" not in row or not row["target_url"]:
-                continue
-            after, ok = insert_link(after, row["anchor"], row["target_url"])
-            log.append({"source_url": src, "target_url": row["target_url"], "anchor": row["anchor"],
-                        "result": "inserted" if ok else "skipped (anchor not found as plain text, or already linked)"})
-        if after == before:
+        print_diff(f"{b.get('url') or pid} ({base} {pid}) back to {b['run_at']} [{os.path.basename(path)}]",
+                   current, b["content_raw"])
+        now_mod = cur.get("modified_gmt") or cur.get("modified", "")
+        if b.get("modified_after_apply") and now_mod != b["modified_after_apply"] and not args.force:
+            print(f"  SKIPPED: edited since the links were applied ({now_mod}). Restoring would undo those edits "
+                  f"too. Check the diff, then rerun with --force if that's what you want.")
             continue
-        diff = difflib.unified_diff(before.splitlines(), after.splitlines(), lineterm="", n=0)
-        print(f"\n=== {src} (post {post['id']}) ===\n" + "\n".join(list(diff)[2:]))
         if args.write:
-            u = requests.post(f"{site}/wp-json/wp/v2/posts/{post['id']}", json={"content": after},
+            save_backup(args.backup_dir, site, base, cur, b.get("source_url", ""), run_at, sub="before-rollback")
+            u = requests.post(f"{site}/wp-json/wp/v2/{base}/{pid}", json={"content": b["content_raw"]},
                               auth=auth, headers=UA, timeout=60)
             u.raise_for_status()
-            print(f"Saved post {post['id']} (WordPress keeps a revision, so you can roll back).")
-    pd.DataFrame(log).to_csv(args.log, index=False)
-    print(f"\n{'Wrote changes' if args.write else 'Dry run only, nothing saved'}. Log: {args.log}")
+            restored += 1
+            print(f"  Restored {base} {pid}.")
+    print(f"\n{f'Restored {restored} post(s)' if args.write else 'Dry run only, nothing restored'}. "
+          + ("The link menu still says 'applied' for these rows: change them back by hand if you want them re-applied."
+             if args.write and restored else ""))
 
 
 # --------------------------------------------------------------------------------------------
@@ -957,10 +1157,25 @@ def main(argv=None):
 
     p = sub.add_parser("apply", help="insert approved links into WordPress (dry run unless --write)")
     p.add_argument("--site", required=True)
-    p.add_argument("--suggestions", default="link_suggestions.csv")
-    p.add_argument("--write", action="store_true")
-    p.add_argument("--log", default="apply_log.csv")
+    p.add_argument("--suggestions", default="link_suggestions.csv",
+                   help="suggestions CSV (approve column) or a Lab 3.8 link menu (status column), "
+                        "e.g. pair_links.csv or link_menu_master.csv")
+    p.add_argument("--types", default="",
+                   help="extra REST bases to look in after posts and pages, comma separated (e.g. ai_glossary,ml_resource)")
+    p.add_argument("--backup-dir", default="apply_backups", help="original content of every post, saved before writing")
+    p.add_argument("--write", action="store_true",
+                   help="save to WordPress, back up first, and mark link menu rows applied")
+    p.add_argument("--log", default="apply_log.csv", help="appended to on every run")
     p.set_defaults(func=cmd_apply)
+
+    p = sub.add_parser("rollback", help="restore content saved by apply --write (dry run unless --write)")
+    p.add_argument("--site", required=True)
+    p.add_argument("--backup-dir", default="apply_backups")
+    p.add_argument("--posts", default="", help="only these post ids, comma separated (default: every post in the folder)")
+    p.add_argument("--run", default="", help="only backups from this run (run_at prefix, e.g. 2026-11-27T10)")
+    p.add_argument("--force", action="store_true", help="restore even if the post was edited after the links went in")
+    p.add_argument("--write", action="store_true")
+    p.set_defaults(func=cmd_rollback)
 
     p = sub.add_parser("measure", help="difference in differences on a Search Console daily export")
     p.add_argument("--gsc-daily", required=True, help="CSV with date, page, clicks, impressions")

@@ -34,6 +34,7 @@ python automate_internal_linking.py related --site https://www.example.com --k 4
 # review link_suggestions.csv, put "yes" in the approve column for the links you want
 WP_USER=me WP_APP_PASSWORD=xxxx python automate_internal_linking.py apply --site https://www.example.com            # dry run: prints a diff
 WP_USER=me WP_APP_PASSWORD=xxxx python automate_internal_linking.py apply --site https://www.example.com --write    # saves
+WP_USER=me WP_APP_PASSWORD=xxxx python automate_internal_linking.py rollback --site https://www.example.com          # dry run: what a restore would change
 python automate_internal_linking.py measure --gsc-daily gsc_pages_by_date.csv --changes changed_pages.csv
 ```
 
@@ -46,7 +47,8 @@ Every command reads either a WordPress site's public REST API (`--site`, posts o
 | `queries` | Reads a Search Console page + query export (API, Search Analytics for Sheets or BigQuery bulk export: `page`, `query`, `clicks`, `impressions`, `position`). Keeps striking-distance queries (positions 4-20, >= 50 impressions, 2-7 words), sends each query to the best-ranking page (flags queries several pages rank for), and finds paragraphs on other pages that use the query verbatim but don't link to that page. Same guardrails and columns as `suggest`. | `query_link_suggestions.csv` |
 | `linkcheck` | Fetches every internal link target once (polite `--delay`), records first status, final URL after redirects, hop count and the declared canonical. Flags broken links, redirects, redirect chains and links to non-canonical URLs, with `fix_href` (the final or canonical URL). | `link_health.csv` with an empty `approve` column |
 | `related` | Top-k most similar pages per page from the embeddings, skipping near-duplicates (>= 0.95) and near-identical picks (`--diversity`). | `related_posts.csv`, `related_posts.json` (for a template), `related_posts_embeddings.npy` (for a vector database) |
-| `apply` | For rows marked `yes`: fetches the post's raw content (application password), links the first plain-text occurrence of the anchor inside a `<p>`/`<li>` (never inside an existing link, heading, code or button; skips posts that already link to the target), prints a diff. Rows from `linkcheck` with a `fix_href` swap the old href for the new one (anchor and `#fragment` kept). Saves only with `--write`; WordPress keeps a revision. | diff + `apply_log.csv` |
+| `apply` | For rows marked `yes`: fetches the post's raw content (application password), links the first plain-text occurrence of the anchor inside a `<p>`/`<li>` (never inside an existing link, heading, code or button; skips posts that already link to the target), prints a diff. Rows from `linkcheck` with a `fix_href` swap the old href for the new one (anchor and `#fragment` kept). Also reads a Lab 3.8 link menu (`status` = approved) and looks the source up in posts, pages and any `--types`. Saves only with `--write`: backs up each post's raw content to `apply_backups/` first, logs post id + revision id, and marks menu rows `applied` with an `applied_at` date (old menu kept as `.bak`). | diff + `apply_log.csv` (appended) |
+| `rollback` | Restores the content `apply --write` backed up, newest backup per post (`--posts`, `--run` to narrow it). Dry run by default; skips posts edited since unless `--force`. | diff |
 | `measure` | Daily Search Console clicks/impressions for the pages that got links vs pages you didn't touch, before vs after (with a lag for recrawling): a difference-in-differences sanity check. | `impact_summary.csv` |
 
 ### Anchor guardrails
@@ -124,7 +126,7 @@ Example outputs from the demo run are in `example_outputs/` (18 clusters chosen 
 ## Files
 
 * `internal_link_audit_topic_clustering.ipynb`: the audit notebook (outputs cleared)
-* `automate_internal_linking.py`: the automation script (orphans, suggest, queries, linkcheck, related, apply, measure)
+* `automate_internal_linking.py`: the automation script (orphans, suggest, queries, linkcheck, related, apply, rollback, measure)
 * `examples/weekly-internal-link-suggestions.yml`: scheduled GitHub Actions example
 * `requirements.txt` (`anthropic` is optional, only for `--llm`)
 * `example_outputs/`: cluster map, cluster summary, link opportunities and duplicates from the notebook demo run; an illustrative orphan report, a link-suggestion sample and the live LLM anchor test log from the script
