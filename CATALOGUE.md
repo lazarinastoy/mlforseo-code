@@ -2,16 +2,14 @@
 
 Every resource in the [MLforSEO Resource Library](https://www.mlforseo.com/resources-library/). Free resources link straight to the file; Academy resources link to their page on mlforseo.com (access comes with the course).
 
-## Free (102)
+## Free (89)
 
 All search intent notebooks (rule-based from the query, SERP features, semantic with Google NL + spaCy, BART zero-shot, content formats and platforms from SERP) are also mirrored on GitHub in [`search-intent-classification/`](search-intent-classification/).
 
 | Resource | Type | Platform | Creator |
 |---|---|---|---|
-| [AI Blog-to-Social Post Transformer: LinkedIn Posts and Tweets from Your Articles](https://academy.mlforseo.com/tools/ai-blog-to-social-post-transformer/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [AI Citation Analysis Script and Claude Skill (DataForSEO LLM Mentions)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [AI Crawler Access Checker: robots.txt, llms.txt and Bot Rules](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/ai-crawler-access-checker/ai_crawler_access_checker.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
-| [AI Meta Data Creator: Title Tags, Meta Descriptions and Outlines with OpenAI](https://academy.mlforseo.com/tools/ai-meta-data-creator/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [AI Overview Tracker: Presence, Cited Domains and Your Share](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/ai-overview-tracker/ai_overview_tracker.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Automated Redirect Mapping with Triple Fuzzy Matching for Site Migrations (Notebook)](https://colab.research.google.com/drive/1wcDFJHY_dusdlmKZVR6D2_OZFjsd1kGb?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Backlink Quality Audit Notebook: DataForSEO, Embeddings and Claude](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/backlink-quality-audit/backlink_quality_audit.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
@@ -21,21 +19,14 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Boilerplate and Site Chrome Stripper for Entity and Content Corpora](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Build-Time Internal Linking for Next.js and Astro: Related Links, Mentions and Pinned Links](https://github.com/lazarinastoy/mlforseo-code/tree/main/build-time-internal-linking) | Coding Script or Notebook | GitHub | Lazarina Stoy |
 | [Calculating Semantically Similar Terms with Fuzzy Matching for Keyword Clusers (Notebook)](https://colab.research.google.com/drive/1Uod2kf2C4xooG-QGC52xn2i7zhC-RjbF?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
-| [Claude Entity Analyst: Entities, Relationships and Gaps, Checked Against the Page](https://academy.mlforseo.com/tools/claude-entity-analyst/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Comprehensive Content Brief Template with Data Source Mapping for Semantic Keyword Research Implementation](https://drive.google.com/open?id=1oFnm_bIRV5s1N534PQXtVmKfBIba5dLk5V8Z9DnRr6M&usp=drive_copy) | Other | Google Docs / Word | Lazarina Stoy |
 | [Content Audit Template: Search Console, GA4 and Crawl to Keep, Update, Merge or Prune (Google Sheets)](https://docs.google.com/spreadsheets/d/1ku3ToibZyXpQJmIO9G6lG3oS-BwJRqxXVIW5jzQ5eWg/copy) | No-Code Template | Google Sheets | Lazarina Stoy |
-| [Content Briefs Generator: Briefs from Your Semantic Keyword Universe](https://academy.mlforseo.com/tools/content-briefs-generator/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Data Studio Text Classification Dashboard Template with Interactive Category Visualization and Hierarchical Analytics](https://lookerstudio.google.com/reporting/0a725593-cc6f-4e44-b166-a56f4d76f119) | Visualization Template | Data Studio | Lazarina Stoy |
 | [DataForSEO SERP Collection Starter Notebook](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/dataforseo-serp-collection/dataforseo_serp_collection.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Entity & Sentiment Analysis APIs: Comparative Review](https://docs.google.com/spreadsheets/d/1vJ2V4SyXkY6KSBlkzwJYXV71yRRUoJm1AAh1uSTkQxI/edit?usp=sharing) | Guide | Google Sheets | Lazarina Stoy |
 | [Entity Analysis & Relationship Mapping with IBM Watson NLU in Google Colab](https://colab.research.google.com/drive/1IRDk-_571YGT_Rv-JVK7ebQtCvENq7O_?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Entity Analysis with Google Cloud Natural Language API (No-Code Template)](https://docs.google.com/spreadsheets/d/1Toxwo9yzLfOrizxXxbBvDrbQMVzBNl_sla1XVc3L97c/view) | No-Code Template | Apps Script, Google Sheets | Lazarina Stoy |
-| [Entity Audit Scorecard: Score Your Site on the 5Cs](https://academy.mlforseo.com/tools/entity-audit-scorecard/) | No-Code Template | Browser tool | Lazarina Stoy |
-| [Entity Brief Generator: Turn Audit Findings into a Writer’s Brief](https://academy.mlforseo.com/tools/entity-brief-generator/) | No-Code Template | Browser tool | Lazarina Stoy |
-| [Entity Consistency Checker: Find the Names You Use for One Thing](https://academy.mlforseo.com/tools/entity-consistency-checker/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Entity Extraction Benchmark: Generative AI vs NLP APIs (Raw Results Sheet)](https://docs.google.com/spreadsheets/d/1I16D3ofnblcvoVoSZjg_UXAnJv8EGBmeFKDCch9qREY/edit?usp=sharing) | Guide | Google Sheets | Lazarina Stoy |
-| [Entity Extractor & Salience Profiler: Google NL API in Your Browser](https://academy.mlforseo.com/tools/entity-extractor-salience-profiler/) | No-Code Template | Browser tool | Lazarina Stoy |
-| [Entity Gap Matrix: Compare Your Entity Coverage with Competitors](https://academy.mlforseo.com/tools/entity-gap-matrix/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Entity Internal Link Map and Link Rules from Your Entity Audit](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Entity Salience Checker: Google NL API v1, Page vs Target Entity](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/entity-salience-checker/entity_salience_checker.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Entity-first Meta Descriptions with Claude, Reviewed and Imported to WordPress](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
@@ -56,7 +47,6 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Image SEO Audit and Bulk AI Alt Text Generator (Colab Notebook)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/image-seo-multimodal/image_seo_multimodal_audit.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [IndexNow Bulk Submitter and Search Console Index Checker (Python Scripts)](https://github.com/lazarinastoy/mlforseo-code/tree/main/indexnow-api-python) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Internal Link Audit and Topic Clustering Notebook with Embeddings](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/internal-link-audit-topic-clustering/internal_link_audit_topic_clustering.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
-| [Internal Link Checker: Raw HTML vs Rendered Page (Free Tool)](https://academy.mlforseo.com/tools/internal-link-checker/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Internal Link Opportunities Quick Find (Google Sheets Template)](https://docs.google.com/spreadsheets/d/1vL4cjIo_glaBLIOCpXiuaLNHcjRkSOyISkqLFXIio4s/copy) | No-Code Template | Google Sheets | Lazarina Stoy |
 | [Internal Linking Measurement Template: GSC Before and After](https://github.com/lazarinastoy/mlforseo-code/tree/main/internal-linking-measurement) | No-Code Template | Google Sheets | Lazarina Stoy |
 | [JSON-LD from an Entity Registry: Claude Drafts, Code Checks, One Graph per Page](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
@@ -65,7 +55,6 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Keyword Cluster (KeyBERT) Data Studio Demo Visualization Dashboard for SEO](https://lookerstudio.google.com/s/puZ8VBwYi9w) | Visualization Template | Data Studio | Lazarina Stoy |
 | [Keyword Mapping Template with Intent and Cannibalisation Flags (Google Sheets)](https://docs.google.com/spreadsheets/d/1d8qUzJQ27phgrq05kMmBFRz__m-qk55-N72I4091O5g/copy) | No-Code Template | Google Sheets | Lazarina Stoy |
 | [Knowledge Graph API Extraction and Entity Relationship Analysis for Semantic Keyword Research (Notebook)](https://drive.google.com/open?id=1zOUfGKUa99uUaA1Gc2upVtGyncX-pxII&usp=drive_copy) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
-| [Knowledge Graph Reconciler: Match Your Entities to Google’s Knowledge Graph](https://academy.mlforseo.com/tools/knowledge-graph-reconciler/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Knowledge Panel & Brand SERP Audit Checklist](https://docs.google.com/spreadsheets/d/1pCT24lzWy11DvELqvYhlWY1aoD20gxop8_YAc6T6hlQ/copy) | Checklist | Google Sheets | Lazarina Stoy |
 | [Link Blocks for WordPress: Related Posts, Topic Cards, Siblings and Mentions](https://github.com/lazarinastoy/mlforseo-code/tree/main/internal-linking-course/module-5/link-blocks) | Coding Script or Notebook | GitHub | Lazarina Stoy |
 | [Link Menu to Linking Rules: Python Script for Auto-linking Plugins](https://github.com/lazarinastoy/mlforseo-code/tree/main/internal-linking-course/module-5) | Coding Script or Notebook | GitHub | Lazarina Stoy |
@@ -85,7 +74,6 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Search Intent Classification from SERP Features in Python: Rule-Based Notebook for SEO](https://colab.research.google.com/drive/1Iz49EEe4ISTDLHK7F6UTl7ZE6zf7eZ_I?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Search Intent Keyword Classifier Dashboard (Data Studio Template)](https://datastudio.google.com/reporting/d588991b-42b1-4a8d-a349-b9e6dd213672/page/LuBV) | Visualization Template | Data Studio | Lazarina Stoy |
 | [Search Intent Mismatch Audit: Search Console Notebook for Site Architecture](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/intent-mismatch-audit/intent_mismatch_audit.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
-| [Semantic Intent Drift Analyzer: Score Query Fan-Outs Against Your Target Query](https://academy.mlforseo.com/tools/semantic-intent-drift-analyzer/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Semantic Search Intent Classification with Google Cloud NLP & spaCy in Python (Colab Notebook)](https://colab.research.google.com/drive/1pxcUCFfs71OjOM287AsTPoU2cHthnWlU?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Sentiment Analysis in Python: VADER vs TF-IDF vs RoBERTa vs Google NL API (Notebook)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/sentiment-analysis-methods/sentiment_analysis_methods.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Sentiment Analysis No-code Template with Google Cloud Natural Language API](https://drive.google.com/open?id=17cGHwtWcw7-dITEDfUEdm_SaBPzKtm_3mUIhDag7bFk&usp=drive_copy) | No-Code Template | Apps Script, Google Sheets | Lazarina Stoy |
@@ -95,7 +83,6 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Shopify Related Products and Collection Links: Liquid Snippets](https://github.com/lazarinastoy/mlforseo-code/tree/main/shopify-internal-links/liquid) | Coding Script or Notebook | GitHub | Lazarina Stoy |
 | [Static Site Link Checks: Stop Broken Internal Links at Build Time (Hugo, Astro, Next.js and More)](https://github.com/lazarinastoy/mlforseo-code/tree/main/static-site-link-checks) | Coding Script or Notebook | GitHub | Lazarina Stoy |
 | [Structured Data Automation Kit: Audit, Generate and Validate JSON-LD with Python](https://github.com/lazarinastoy/mlforseo-code/tree/main/structured-data-automation) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
-| [Synthetic vs User-generated Queries Classifier: Four Methods in Your Browser](https://academy.mlforseo.com/tools/synthetic-vs-user-generated-queries-classifier/) | No-Code Template | Browser tool | Lazarina Stoy |
 | [Text Classification in Google Sheets with Google Cloud Natural Language API](https://docs.google.com/spreadsheets/d/159wpcHHlWNDEwF2k7_bynAKX4sOkvOxfpZ46PCPMu7M/edit?usp=drive_link) | No-Code Template | Apps Script, Google Sheets | Lazarina Stoy |
 | [Text Classification with Google Cloud Natural Language API in Python (Google Colab Notebook)](https://colab.research.google.com/drive/1tKo-K6-J4mYFqNALHS6yQGP5OflpsCNV?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Topic Modelling with BERTopic in Python: Pages and Short Text (Notebook)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/topic-modeling-bertopic/topic_modeling_bertopic.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
@@ -165,3 +152,23 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Topic Clustering Notebook for Internal Linking: BERTopic and K-means](https://www.mlforseo.com/resource/topic-clustering-notebook-bertopic-kmeans-internal-linking/) | Coding Script or Notebook | Google Colab | Sam Torres |
 | [Web Content Clustering: Topic Modeling with BERTopic (Notebook)](https://www.mlforseo.com/resource/web-content-clustering-topic-modeling-with-bertopic-notebook/) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Web Content Clustering: Topic Modeling with LDA (Notebook)](https://www.mlforseo.com/resource/web-content-clustering-topic-modeling-with-lda-notebook/) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
+
+## Free browser tools (13)
+
+They run in your browser on the academy; the source for each is in [`academy-tools/`](academy-tools/).
+
+| Tool | What it does |
+|---|---|
+| [AI Blog-to-Social Post Transformer](https://academy.mlforseo.com/tools/ai-blog-to-social-post-transformer/) | Transform long-form blog posts into punchy, platform-optimised social snippets. |
+| [AI Meta Data Creator](https://academy.mlforseo.com/tools/ai-meta-data-creator/) | Turn posts into SEO-ready titles and meta descriptions at scale. |
+| [Claude Entity Analyst](https://academy.mlforseo.com/tools/claude-entity-analyst/) | Ask Claude what a page is about: entities stated or implied, relationships, attribute gaps, the real subject and naming problems, with every answer checked against the page text. |
+| [Content Briefs Generator](https://academy.mlforseo.com/tools/content-briefs-generator/) | Generate tightly structured, SEO-ready content briefs from your semantic keyword universe. |
+| [Entity Audit Scorecard](https://academy.mlforseo.com/tools/entity-audit-scorecard/) | The 5C rubric as a tool: Clarity, Coverage, Consistency, Connection and Corroboration, scored 0–3 each at page and site level, with a prioritised fix list underneath. |
+| [Entity Brief Generator](https://academy.mlforseo.com/tools/entity-brief-generator/) | Turn audit findings into a brief a writer can act on: canonical name, entities to add, entities to demote, and the placements that matter. |
+| [Entity Consistency Checker](https://academy.mlforseo.com/tools/entity-consistency-checker/) | Find the entities you refer to by more than one name, and the ones Google has quietly merged into something else. |
+| [Entity Extractor & Salience Profiler](https://academy.mlforseo.com/tools/entity-extractor-salience-profiler/) | Pull entities out of your content with Google's Natural Language API, then roll them up into one profile per URL, so you can see which pages are about something other than what you intended. |
+| [Entity Gap Matrix](https://academy.mlforseo.com/tools/entity-gap-matrix/) | Compare your entity coverage against up to three competitors, with names normalised before anything is compared: the step most gap analyses skip. |
+| [Internal Link Checker: Raw HTML vs Rendered Page](https://academy.mlforseo.com/tools/internal-link-checker/) | See which internal links are in the HTML your server sends, which only appear after JavaScript runs, and which Google can't follow. Use the bookmarklet on your own pages or paste any page's HTML. |
+| [Knowledge Graph Reconciler](https://academy.mlforseo.com/tools/knowledge-graph-reconciler/) | Match your extracted entities against Google's Knowledge Graph and flag the ones where the returned type contradicts the type your content implies. |
+| [Semantic Intent Drift Analyzer](https://academy.mlforseo.com/tools/semantic-intent-drift-analyzer/) | Measure how far your query fan-outs drift from the original search intent, with similarity scores, 3D vector-space plots and CSV export. |
+| [Synthetic vs User-generated Queries Classifier](https://academy.mlforseo.com/tools/synthetic-vs-user-generated-queries-classifier/) | Sort a keyword list into the queries people type and the ones AI search generates, with the four methods from the course notebooks, test them against your labels and spot fan-out batches. |
