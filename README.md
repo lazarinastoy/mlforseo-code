@@ -50,11 +50,12 @@ Each folder belongs to one tutorial and has its own README (what it does, how to
 | [`keyword-mapping-template/`](keyword-mapping-template/) | Keyword mapping | Keyword → URL map with intent rules, priority score and five automatic flags (cannibalisation, overloaded URLs, intent/page-type mismatch…) |
 | [`topical-map-eav-template/`](topical-map-eav-template/) | The EAV model for topical maps | Entity–attribute–value inputs → formula-generated pillar / cluster / supporting map with links, intent, format and coverage gaps |
 | [`content-audit-template/`](content-audit-template/) | Content audits | Crawl + Search Console + GA4 merged by URL → Keep / Update / Merge / Prune / Redirect with editable rules, plus an export-prep script |
+| [`semantic-keyword-universe-template/`](semantic-keyword-universe-template/) | Semantic ML-enabled Keyword Research | Blank Semantic Keyword Universe workbook (11 tabs + auto-categorisation formulas) that feeds the free Content Briefs Generator |
 
 More folders arrive as tutorials are refreshed. The full list of MLforSEO templates, Colabs and workbooks, free and Academy, is in [CATALOGUE.md](CATALOGUE.md).
 
 ## Academy tools
-[`academy-tools/`](academy-tools/) holds the 12 free browser tools at [academy.mlforseo.com/tools](https://academy.mlforseo.com/tools/) (entity extraction, knowledge graph reconciliation, content briefs, query classification and more). Each one is a single HTML file you can open locally; the academy pages load the same code from this repo.
+[`academy-tools/`](academy-tools/) holds the 13 free browser tools at [academy.mlforseo.com/tools](https://academy.mlforseo.com/tools/) (entity extraction, knowledge graph reconciliation, content briefs, query classification and more). Each one is a single HTML file you can open locally; the academy pages load the same code from this repo.
 
 ## Learn the method
 These notebooks pair with the courses on the [MLforSEO Academy](https://academy.mlforseo.com/), starting with *Introduction to Machine Learning for SEO*.
