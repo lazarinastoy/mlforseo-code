@@ -6,6 +6,15 @@ Scripts from the practical lessons of [The AI-powered Entity Audit](https://www.
 
 **Never run a script before? Use Google Colab** (the badge above): nothing to install, and every step is a button. The guide below covers both routes.
 
+## Start here: the master notebook and the workbook
+
+| | What it is |
+|---|---|
+| [`entity_audit_master.ipynb`](entity_audit_master.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/entity_audit_master.ipynb) | The whole audit in one notebook, in lesson order: corpus, extraction and cost, page profiles, Knowledge Graph, consistency and the naming table, corroboration, the 5C Scorecard, the filtered gap matrix, the backlog, the link plan, and a filled workbook at the end. **Sample mode** runs it on the course's frozen demo site in about two minutes with no keys and no cost, and checks its numbers against the course (5/15). **Own mode** runs it on your site, with a price and a limit on every API step. |
+| [`workbook/`](workbook/) | The **Entity Audit Workbook** (`.xlsx`, for Google Sheets or Excel): one tab per job in the audit, with formulas for the 5C score, the cost, the backlog ranking and the 30/60/90 roadmap. A copy filled with the demo site, a blank copy, and [SETUP.md](workbook/SETUP.md). |
+
+The scripts below are the individual practicals; the master notebook runs the free ones for you.
+
 | Script | Lesson | What it does | Costs |
 |---|---|---|---|
 | [`module-4/ai_citation_queries.py`](module-4/ai_citation_queries.py) | Practical 4.3 | Formats your topics the way Lesson 4.3 says, prices the run, pulls samples of real AI answers and the domains they cite | DataForSEO, about $0.20 per topic |
