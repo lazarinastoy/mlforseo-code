@@ -2,7 +2,7 @@
 
 Every resource in the [MLforSEO Resource Library](https://www.mlforseo.com/resources-library/). Free resources link straight to the file; Academy resources link to their page on mlforseo.com (access comes with the course).
 
-## Free (91)
+## Free (90)
 
 All search intent notebooks (rule-based from the query, SERP features, semantic with Google NL + spaCy, BART zero-shot, content formats and platforms from SERP) are also mirrored on GitHub in [`search-intent-classification/`](search-intent-classification/).
 
@@ -14,7 +14,6 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Automated Redirect Mapping with Triple Fuzzy Matching for Site Migrations (Notebook)](https://colab.research.google.com/drive/1wcDFJHY_dusdlmKZVR6D2_OZFjsd1kGb?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Backlink Quality Audit Notebook: DataForSEO, Embeddings and Claude](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/backlink-quality-audit/backlink_quality_audit.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [BERTopic: Benefits and Limitations](https://docs.google.com/spreadsheets/d/1pM7aHRxXN5OJJ8kclN-vIcZWRgt2i9EEKIkW6jwNIL8/view) | Guide | Google Sheets | Lazarina Stoy |
-| [Blank Semantic Keyword Universe Template (Google Sheets)](https://github.com/lazarinastoy/mlforseo-code/tree/main/semantic-keyword-universe-template) | No-Code Template | Google Sheets | Lazarina Stoy |
 | [Blog Architecture Audit: Click Depth, Orphan Pages and Hub Coverage (Python)](https://github.com/lazarinastoy/mlforseo-code/tree/main/blog-architecture-audit) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Boilerplate and Site Chrome Stripper for Entity and Content Corpora](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Build-Time Internal Linking for Next.js and Astro: Related Links, Mentions and Pinned Links](https://github.com/lazarinastoy/mlforseo-code/tree/main/build-time-internal-linking) | Coding Script or Notebook | GitHub | Lazarina Stoy |
