@@ -2,7 +2,7 @@
 
 Every resource in the [MLforSEO Resource Library](https://www.mlforseo.com/resources-library/). Free resources link straight to the file; Academy resources link to their page on mlforseo.com (access comes with the course).
 
-## Free (89)
+## Free (91)
 
 All search intent notebooks (rule-based from the query, SERP features, semantic with Google NL + spaCy, BART zero-shot, content formats and platforms from SERP) are also mirrored on GitHub in [`search-intent-classification/`](search-intent-classification/).
 
@@ -26,6 +26,7 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Entity & Sentiment Analysis APIs: Comparative Review](https://docs.google.com/spreadsheets/d/1vJ2V4SyXkY6KSBlkzwJYXV71yRRUoJm1AAh1uSTkQxI/edit?usp=sharing) | Guide | Google Sheets | Lazarina Stoy |
 | [Entity Analysis & Relationship Mapping with IBM Watson NLU in Google Colab](https://colab.research.google.com/drive/1IRDk-_571YGT_Rv-JVK7ebQtCvENq7O_?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Entity Analysis with Google Cloud Natural Language API (No-Code Template)](https://docs.google.com/spreadsheets/d/1Toxwo9yzLfOrizxXxbBvDrbQMVzBNl_sla1XVc3L97c/view) | No-Code Template | Apps Script, Google Sheets | Lazarina Stoy |
+| [Entity Audit Workbook and Master Notebook: the 5C Score, Backlog and 30/60/90 Roadmap (Google Sheets + Colab)](https://github.com/lazarinastoy/mlforseo-code/tree/main/the-ai-powered-entity-audit/workbook) | Coding Script or Notebook, Workbook | GitHub, Google Colab, Google Sheets | Lazarina Stoy |
 | [Entity Extraction Benchmark: Generative AI vs NLP APIs (Raw Results Sheet)](https://docs.google.com/spreadsheets/d/1I16D3ofnblcvoVoSZjg_UXAnJv8EGBmeFKDCch9qREY/edit?usp=sharing) | Guide | Google Sheets | Lazarina Stoy |
 | [Entity Internal Link Map and Link Rules from Your Entity Audit](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/the-ai-powered-entity-audit/run_in_colab.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Entity Salience Checker: Google NL API v1, Page vs Target Entity](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/entity-salience-checker/entity_salience_checker.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
@@ -85,6 +86,7 @@ All search intent notebooks (rule-based from the query, SERP features, semantic 
 | [Structured Data Automation Kit: Audit, Generate and Validate JSON-LD with Python](https://github.com/lazarinastoy/mlforseo-code/tree/main/structured-data-automation) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Text Classification in Google Sheets with Google Cloud Natural Language API](https://docs.google.com/spreadsheets/d/159wpcHHlWNDEwF2k7_bynAKX4sOkvOxfpZ46PCPMu7M/edit?usp=drive_link) | No-Code Template | Apps Script, Google Sheets | Lazarina Stoy |
 | [Text Classification with Google Cloud Natural Language API in Python (Google Colab Notebook)](https://colab.research.google.com/drive/1tKo-K6-J4mYFqNALHS6yQGP5OflpsCNV?usp=sharing) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
+| [Text Classification with the OpenAI API in Python (Practice Notebook)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/text-classification-openai-api/text-classification-openai-api.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Topic Modelling with BERTopic in Python: Pages and Short Text (Notebook)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/topic-modeling-bertopic/topic_modeling_bertopic.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Topic Modelling with LDA in Python: Tuned, Visualised and Linked (Notebook)](https://colab.research.google.com/github/lazarinastoy/mlforseo-code/blob/main/topic-modeling-lda/topic_modeling_lda.ipynb) | Coding Script or Notebook | Google Colab | Lazarina Stoy |
 | [Topical Map Template and Generator Based on the EAV Model (Google Sheets)](https://docs.google.com/spreadsheets/d/13UYd3SMuj9bc9b9OtdoNW0BLtEFE_hvjhnS8TDo71HA/copy) | No-Code Template | Google Sheets | Lazarina Stoy |
